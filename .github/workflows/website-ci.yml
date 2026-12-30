@@ -36,6 +36,9 @@ jobs:
       - name: Build website
         run: npm run build
 
+      - name: Check Worker syntax
+        run: node --check worker/src/worker.js
+
       - name: Upload production build
         uses: actions/upload-artifact@v4
         with:
