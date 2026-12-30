@@ -156,3 +156,42 @@ The separate `worker/wrangler.toml` configures an AI Worker, not the Angular sta
 ## 13. Recommended Next Steps
 
 Run the npm install/lockfile generation in a network-enabled environment using the project's supported Node version. Commit the resulting lockfile to this working branch, then run `npm ci`, audit and build checks. Only after the security and build gates pass should a Cloudflare preview be configured and tested. Production deployment requires verified project identity and explicit confirmation of the exact target.
+
+
+## 12. Follow-up validation on 2026-12-30
+
+The latest GitHub Actions runs for commit `ea40589d085c9d230cd3daaf23196112369bcff7` were inspected directly:
+
+| Check | Result | Evidence |
+|---|---|---|
+| Website CI | **PASS** | Workflow run 52681577688: dependency install, Angular production build, Worker syntax check and artifact upload all succeeded. |
+| CodeQL | **PASS** | PR workflow run 52681577700 completed successfully. |
+| Gitleaks | **PASS** | PR workflow run 52681577727 completed successfully. |
+| Dependency Review | **FAIL / BLOCKED** | Run 52681577891 failed because GitHub reports Dependency Graph is not enabled for this repository. This is a repository setting prerequisite, not a reported vulnerable dependency. |
+
+The initial successful Website CI used the existing `npm install --no-audit --no-fund` workflow. It does **not** establish that `npm ci` works and does not replace the missing lockfile. The existing workflow has not yet been switched to `npm ci`.
+
+### Worker remediation added after initial scan
+
+- Added a 12,000-byte streamed request-body cap; the stream is cancelled when the cap is exceeded.
+- Kept Content-Length as an early check and validate malformed values.
+- Tightened JSON media-type validation.
+- Added constrained preflight handling and exact-origin CORS response headers.
+- Preserved exact origin allowlisting and generic provider error handling.
+- Added HSTS to the Pages headers file.
+
+These latest changes have been committed to the working branch. Their post-change GitHub Actions results must be checked before marking the new Worker implementation as validated.
+
+### Current blockers and limitations
+
+- **package-lock.json — BLOCKED:** not generated or committed. The local runtime still cannot resolve `github.com`; no lockfile was fabricated.
+- **npm audit / npm outdated / npm ls — NOT VERIFIED:** not executed in a network-enabled npm environment.
+- **Dependency Review — BLOCKED:** enable the repository Dependency Graph under GitHub Settings → Security → Code security and analysis, then rerun the PR check. Do not disable the workflow.
+- **Rate limiting — PARTIALLY FIXED:** the Worker has streamed body limits, but a Cloudflare WAF rate-limiting rule has not been created. A concrete plan and safe starting threshold are documented in `CLOUDFLARE_DEPLOYMENT.md`. Verify rule availability and quotas in the account before public Worker release.
+- **Cloudflare Pages Preview — BLOCKED:** the connected Cloudflare account currently lists a Pages project linked to a different repository, not TOSLENGBALL. No TOS LENG BALL Pages project was found. The unrelated project was not changed and no deployment was triggered.
+- **Browser/responsive tests — NOT VERIFIED:** no preview exists to test at the requested viewports.
+- **Lint/unit tests — NOT CONFIGURED:** package scripts do not define lint or test commands. No tests are claimed as passed.
+
+### Updated acceptance status
+
+The branch contains Worker request-size hardening, stricter CORS/preflight handling, HSTS, and deployment/rate-limit instructions. The task remains **IN PROGRESS**. Do not merge PR #1 or deploy production until the lockfile, dependency review prerequisite, post-change CI, npm audit, rate limiting and dedicated preview verification are complete.
