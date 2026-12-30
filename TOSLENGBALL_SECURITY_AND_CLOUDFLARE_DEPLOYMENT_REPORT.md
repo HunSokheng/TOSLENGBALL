@@ -195,3 +195,72 @@ These latest changes have been committed to the working branch. Their post-chang
 ### Updated acceptance status
 
 The branch contains Worker request-size hardening, stricter CORS/preflight handling, HSTS, and deployment/rate-limit instructions. The task remains **IN PROGRESS**. Do not merge PR #1 or deploy production until the lockfile, dependency review prerequisite, post-change CI, npm audit, rate limiting and dedicated preview verification are complete.
+
+
+## 14. Latest continuation — 2026-12-30
+
+### Repository state
+
+- Latest branch head after the Content-Length fix: `2154c6809333076e933fba53d807978bc3fcc52a`.
+- Branches observed: `main` and `security/github-security-audit`; no other remote branch was changed.
+- PR #1 remains open and draft; it is not merged.
+- No production deployment, DNS change, Pages project mutation, or Worker deployment was performed.
+
+### Confirmed Worker defect fixed
+
+Review of the current Worker source found that the Content-Length numeric regular expression contained an over-escaped digit token. It was corrected to the JavaScript regular expression `/^\d+$/`, so decimal digit-only Content-Length values are accepted and malformed values are rejected. This is a source-level correction committed as `2154c6809333076e933fba53d807978bc3fcc52a`.
+
+The correction has not yet been runtime-tested against Cloudflare Workers or a local Node test harness. The latest CodeQL and Gitleaks push runs for this commit were queued at the time of report update; no post-fix pass is claimed.
+
+### Current workflow evidence
+
+| Workflow | Run ID | Status at latest inspection |
+|---|---:|---|
+| Secret scan | 52684069623 | QUEUED |
+| CodeQL | 52684069675 | QUEUED |
+| Website CI | 52683131854 | PASS on commit `682afdf` |
+| CodeQL | 52683131912 | PASS on commit `682afdf` |
+| Secret scan | 52683132002 | PASS on commit `682afdf` |
+| Dependency Review | 52683131981 | FAIL — Dependency Graph prerequisite unavailable |
+
+The three passing checks above validate commit `682afdf2034e1fad74e13acb1e33232b0480b128`, not the newer Content-Length correction. Runs for the latest commit must complete before the new change can be marked CI-validated.
+
+### Dependency lockfile and audit
+
+- Node version configured in existing CI: Node 22.
+- Existing workflow uses `npm install --no-audit --no-fund`.
+- `package-lock.json` is still absent.
+- No npm lockfile was generated, and `npm ci`, `npm audit`, `npm outdated`, and `npm ls` were not run. Network access to GitHub/npm from the local execution environment is unavailable; no dependency severity or vulnerability count can be responsibly reported.
+- CI has deliberately not been changed to `npm ci` before a valid lockfile is committed. Doing so now would cause a deterministic CI failure.
+
+**Required environment:** a network-enabled runner using Node 22 (the existing CI major version) and its bundled npm. From the checked-out `security/github-security-audit` branch, run `npm install --package-lock-only`, inspect the generated lockfile, run `npm ci`, then run `npm audit`, `npm outdated`, and `npm ls`. Commit the npm-generated lockfile only after successful consistency and install checks. After that, change Website CI's install step to `npm ci` and rerun the workflow.
+
+### Dependency Graph
+
+The GitHub repository metadata confirms the connected account has repository administration permission, but the available GitHub connector does not expose a supported repository Dependency Graph toggle. The Dependency Review failure is therefore still blocked. Manually open repository Settings → Security → Code security and analysis and enable Dependency graph (and ensure the dependency graph can be generated for the repository). Then rerun PR #1's Dependency Review workflow. Do not disable Dependency Review.
+
+### Cloudflare and preview
+
+Cloudflare account inspection previously found no Pages project for TOSLENGBALL; the visible Pages project is linked to a different repository. It was not modified. Angular output remains configured as `dist/tos-leng-ball-website/browser`, and `cloudflare/_headers` is included via the Angular assets configuration. The built output has not been generated in this environment, so physical presence of `_headers` in the final output is NOT VERIFIED. Header delivery and CSP compatibility are also NOT VERIFIED because no TOSLENGBALL preview exists.
+
+### Current acceptance status
+
+| Acceptance item | Status |
+|---|---|
+| Correct branch and PR #1 open/unmerged | PASS |
+| Worker Content-Length regex correction committed | FIXED — runtime test pending |
+| Streamed 12,000-byte request cap in source | FIXED — runtime test pending |
+| Valid lockfile committed | BLOCKED |
+| `npm ci` | NOT VERIFIED |
+| npm audit / outdated / ls | NOT VERIFIED |
+| Website CI using `npm ci` | BLOCKED by missing lockfile |
+| Angular build on latest commit | NOT VERIFIED |
+| CodeQL / Gitleaks on latest commit | QUEUED |
+| Dependency Review | BLOCKED — enable Dependency Graph manually |
+| Cloudflare dedicated Pages project | BLOCKED — not found in connected account |
+| Preview headers and CSP | NOT VERIFIED |
+| Browser/responsive testing | NOT VERIFIED |
+| AI Worker deployed | NO — intentionally not deployed |
+| Production/DNS changes | NONE |
+
+No unresolved npm vulnerability is classified as low/moderate/high/critical because the audit has not run. This is an evidence gap, not a clean audit result.
