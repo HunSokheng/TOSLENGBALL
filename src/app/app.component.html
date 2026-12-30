@@ -1,3 +1,4 @@
+<!-- Original 8B football-club template. Copyright (c) 2026 8B. MIT License; retain this notice. -->
 <a class="skip-link" href="#main">Skip to content</a>
 
 <!-- navigation: top bar with club mark and name, six links, a Free session button; phone menu overlay of nine links -->
@@ -390,21 +391,18 @@
         <label class="m-field"><span class="m-field__label">Child’s first name</span><input class="m-field__input" name="child" type="text" autocomplete="off" required></label>
         <label class="m-field"><span class="m-field__label">Squad</span><select class="m-field__input" name="squad" required>
           <option value="">Choose a squad</option>
-          <option>Mini Colts, under 6 to under 8</option>
-          <option>Juniors, under 9 to under 12</option>
-          <option>Youth, under 13 to under 16</option>
-          <option>Girls, under 10 to under 18</option>
+          <option value="pending">[SQUAD OPTIONS TO BE CONFIRMED]</option>
         </select></label>
         <label class="m-field"><span class="m-field__label">Parent’s email</span><input class="m-field__input" name="email" type="email" autocomplete="email" required></label>
         <label class="m-field"><span class="m-field__label">Phone, if you prefer a call</span><input class="m-field__input" name="phone" type="tel" autocomplete="tel"></label>
       </div>
       <button class="m-btn" type="submit"><span class="m-btn__label">Book the session</span><span class="m-btn__mark" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></button>
-      
+      <p class="contact__status" role="status" aria-live="polite" [hidden]="registrationState() !== 'success'">Thank you. Your details have not been sent; connect a secure registration service before launch.</p>
     </form>
     <div class="contact__info">
       <div>
         <p class="m-text-4 contact__label">The ground</p>
-        <address class="m-text">TOS LENG BALL Recreation Ground<br>Example Lane, Armley<br>[POSTCODE TO BE CONFIRMED]</address>
+        <address class="m-text">[CLUB GROUND TO BE CONFIRMED]<br>[STREET AND CITY TO BE CONFIRMED]<br>[POSTCODE TO BE CONFIRMED]</address>
       </div>
       <div>
         <p class="m-text-4 contact__label">Talk to us</p>
@@ -452,7 +450,7 @@
   </div>
   <p class="footer__mark" aria-hidden="true" style="--len:9">TOS LENG BALL</p>
   <div class="footer__legal m-text-6">
-    <p>© 2026 TOS LENG BALL Club · Design: <a href="https://8b.com/" style="color:inherit" data-8b-credit>8B</a>. Run by volunteers EST. [YEAR TO BE CONFIRMED].</p>
+    <p>© {{ currentYear }} TOS LENG BALL Club · Design: <a href="https://8b.com/" style="color:inherit" data-8b-credit>8B</a>. Run by volunteers EST. [YEAR TO BE CONFIRMED].</p>
     <ul>
       <li><a class="m-link-2" href="#faq">Safeguarding</a></li>
       <li><a class="m-link-2" href="#contact">Privacy</a></li>
