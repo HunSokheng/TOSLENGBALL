@@ -18,8 +18,8 @@
     "rxjs": "^7.8.2"
   },
   "devDependencies": {
-    "@angular/build": "^22.3.4",
-    "@angular/cli": "^22.3.4",
+    "@angular/build": "^22.3.2",
+    "@angular/cli": "^22.3.2",
     "@angular/compiler-cli": "^22.3.4",
     "http-server": "^14.1.1",
     "typescript": "~6.0.2",
