@@ -752,3 +752,5 @@ html { --ease-power3-out: linear(0, 0.0776 2%, 0.1542 4.1%, 0.2259 6.2%, 0.2929 
 .nav__crest{width:30px;height:36px;object-fit:contain;flex:none}
 .contact__status{margin:1rem 0 0;color:var(--color-2);font-size:.9rem}
 .contact__status[hidden]{display:none}
+
+.coach-photo-placeholder{display:grid;place-items:center;width:100%;height:100%;min-height:10rem;padding:1rem;background:var(--color-1);color:var(--color-6);font:700 .65rem 'Reddit Sans',sans-serif;letter-spacing:.12em;text-align:center;border:1px dashed var(--color-6)}
