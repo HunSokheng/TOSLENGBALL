@@ -3,4 +3,4 @@ main = "src/worker.js"
 compatibility_date = "2026-12-30"
 
 [vars]
-AI_MODEL = "gpt-4.1-mini"
+AI_MODEL = "gpt-5.4-mini"
