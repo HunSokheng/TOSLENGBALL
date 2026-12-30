@@ -17,7 +17,10 @@
             "browser": "src/main.ts",
             "polyfills": [],
             "tsConfig": "tsconfig.app.json",
-            "assets": [{ "glob": "**/*", "input": "assets", "output": "assets" }],
+            "assets": [
+              { "glob": "**/*", "input": "assets", "output": "assets" },
+              { "glob": "_headers", "input": "cloudflare", "output": "/" }
+            ],
             "styles": ["styles.css"],
             "scripts": []
           },
