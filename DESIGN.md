@@ -1,35 +1,38 @@
-# Tos Leng Ball — Design Direction
+# TOS LENG BALL Club — Design Direction
 
-## Brand character
-A confident, energetic, disciplined football-club identity. The supplied crest is the primary brand reference. The website should feel premium and competitive without looking like a betting site or esports dashboard.
+## Reference source
+The visual source of truth is the 8B Football Club Website Template distributed through 21st.dev:
+https://21st.dev/@8b/templates/football-club-website-template-with-skill-md-and-design-md-free-html-youth-club-site-for-ai-agents
+Live reference:
+https://football-club-website-template-with-skill-md-and-d-v1.21st.app/
+Upstream source:
+https://github.com/8bsite/football-club-website-template
 
-## Color palette
-- Deep navy: #07182D — primary background.
-- Midnight blue: #0A2038 — section surfaces.
-- Warm gold: #E9BD62 — primary accent and calls to action.
-- Electric cyan: #35C8E8 — secondary accent and small highlights.
-- Off-white: #F3F1E9 — light editorial sections.
-- Muted blue-gray: #9AABBA — secondary text.
+Retain the template's original structure, type hierarchy, poster-scale headings, alternating full-bleed sections, card composition, fixture table, form, navigation behavior, and scroll-driven scenes. Do not substitute another generic football design.
+
+## Brand
+- Club name: TOS LENG BALL Club.
+- Use the existing club crest at `assets/tos-leng-ball-crest.svg` for the favicon and brand mark where appropriate.
+- Do not invent the club's location, history, founding year, squad details, staff, fixtures, fees, testimonials or contact channels.
+
+## Reference palette
+- Ink: #141414
+- Signal orange: #ff4d1f
+- Warm cream: #ece6d8
+- Page surface: #f6f3ec
+- Muted light-surface text: #5c5a55
+- Muted dark-surface text: #a7a194
 
 ## Typography
-- Display: Barlow Condensed, heavy weights, uppercase headings and match labels.
-- Body: DM Sans, readable regular and medium weights.
+- Display: Pliant, heavy and wide for navigation name, section headings, promise lines, fees and footer wordmark.
+- Body: Reddit Sans for body copy, labels, tables and form fields.
 
-## Layout and components
-- Responsive sticky header with compact mobile menu.
-- Dark, dramatic hero with subtle technical grid, crest focal point, and direct calls to action.
-- Alternating navy and warm off-white sections for visual rhythm.
-- Squad cards, fixture panel, editorial news cards, gallery tiles, and a clear contact section.
-- Square or lightly rounded corners; avoid excessive pills, glass effects, neon gradients, and heavy animation.
-- Ensure readable contrast and comfortable touch targets.
+## Motion and responsive behavior
+- Preserve upstream `data-8b-*` hooks and the motion runtime.
+- Respect `prefers-reduced-motion`.
+- Preserve the template's pinned squad deck, horizontal week track, promises, coach rows, join steps, testimonial loop and fees scene where supported.
+- Keep the static layout readable when scroll-driven animation support is unavailable.
+- Verify desktop, laptop, tablet and mobile widths; prevent horizontal overflow.
 
-## Imagery
-Use the club crest as the key identity asset. Replace abstract squad and gallery placeholders with approved real club photos. Do not use unrelated stock players or fabricate match photography.
-
-## Responsive behavior
-- Desktop: split hero, full navigation, multi-column squad and editorial layouts.
-- Tablet: condensed navigation and two-column content grids.
-- Mobile: stacked hero, collapsible navigation, two-column squad cards, and single-column news/contact content.
-
-## Content integrity
-All unknown club details are placeholders marked for confirmation. Do not publish sample names, results, locations, dates, or contact information as facts.
+## Content placeholders
+All unknown club facts must remain explicit editable placeholders. Do not leave Kilnfield demo names, claims, fixture data, coach identities, parent quotes, prices, contact details or location information presented as club facts.
