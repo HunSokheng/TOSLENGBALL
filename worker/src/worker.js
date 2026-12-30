@@ -27,7 +27,7 @@ const json = (data, status = 200, origin = null) => {
 async function readJsonLimited(request) {
   const rawLength = request.headers.get("content-length");
   if (rawLength !== null) {
-    if (!/^\\d+$/.test(rawLength)) return { error: "Invalid Content-Length", status: 400 };
+    if (!/^\d+$/.test(rawLength)) return { error: "Invalid Content-Length", status: 400 };
     if (Number(rawLength) > MAX_BODY_BYTES) return { error: "Request too large", status: 413 };
   }
 
