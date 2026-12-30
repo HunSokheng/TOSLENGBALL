@@ -1,19 +1,461 @@
-<div class="announcement"><i></i> THE OFFICIAL HOME OF TOS LENG BALL <span>EST. [YEAR]</span></div>
-<header class="header">
-  <a class="brand" href="#home" (click)="closeMenu()"><img src="./assets/tos-leng-ball-crest.svg" alt="Tos Leng Ball crest"><b>TOS LENG BALL<small>FOOTBALL CLUB</small></b></a>
-  <button class="menu" type="button" aria-label="Toggle navigation" [attr.aria-expanded]="menuOpen()" (click)="toggleMenu()">☰</button>
-  <nav [class.open]="menuOpen()"><a href="#home" (click)="closeMenu()">HOME</a><a href="#club" (click)="closeMenu()">THE CLUB</a><a href="#squad" (click)="closeMenu()">SQUAD</a><a href="#fixtures" (click)="closeMenu()">FIXTURES</a><a href="#news" (click)="closeMenu()">NEWS</a><a href="#gallery" (click)="closeMenu()">GALLERY</a><a class="nav-cta" href="#contact" (click)="closeMenu()">CONTACT ↗</a></nav>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- navigation: top bar with club mark and name, six links, a Free session button; phone menu overlay of nine links -->
+<header id="nav" data-8b-section="navigation" data-8b-bar="hide" data-8b-bar-after="160px">
+  <nav class="nav__bar" aria-label="Main">
+    <a class="nav__brand" href="#opening" aria-label="TOS LENG BALL Club, back to the top">
+      <span class="nav__mark" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 13 10 7l6 6"/></svg></span>
+      <span class="nav__name">TOS LENG BALL</span>
+    </a>
+    <ul class="nav__links">
+      <li><a class="m-link-2" href="#squads">Squads</a></li>
+      <li><a class="m-link-2" href="#week">The week</a></li>
+      <li><a class="m-link-2" href="#promises">Promises</a></li>
+      <li><a class="m-link-2" href="#coaches">Coaches</a></li>
+      <li><a class="m-link-2" href="#fees">Fees</a></li>
+      <li><a class="m-link-2" href="#faq">FAQ</a></li>
+    </ul>
+    <a class="m-btn-2 nav__cta" href="#contact"><span class="m-btn-2__label">Free session</span><span class="m-btn-2__mark" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></a>
+    <button class="m-icon nav__menu" type="button" aria-label="Open menu" popovertarget="menu"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5h12M2 11h12"/></svg></button>
+  </nav>
+  <div id="menu" popover>
+    <button class="m-icon menu__close" type="button" aria-label="Close menu" popovertarget="menu" popovertargetaction="hide" autofocus><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13"/></svg></button>
+    <ul class="menu__links">
+      <li><a href="#squads">Squads</a></li>
+      <li><a href="#week">The week</a></li>
+      <li><a href="#promises">Promises</a></li>
+      <li><a href="#fixtures">Fixtures</a></li>
+      <li><a href="#coaches">Coaches</a></li>
+      <li><a href="#join">Join in</a></li>
+      <li><a href="#fees">Fees</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
 </header>
-<main>
-<section class="hero" id="home"><div class="hero-grid"></div><div class="hero-copy"><p class="eyebrow">✦ ONE CLUB. ONE FAMILY. ONE DREAM.</p><h1>BUILT TO<br><em>COMPETE.</em></h1><p class="intro">Pride in every pass. Courage in every challenge. Welcome to the home of Tos Leng Ball Football Club.</p><div class="actions"><a class="btn" href="#squad">MEET THE SQUAD ↗</a><a class="plain" href="#fixtures">VIEW FIXTURES →</a></div><div class="hero-meta">01 OUR CLUB　 /　 02 OUR PASSION　 /　 03 OUR FUTURE</div></div><div class="hero-crest"><img src="./assets/tos-leng-ball-crest.svg" alt="Tos Leng Ball Football Club crest"><b>PLAY<br>WITH<br><strong>HEART</strong></b></div><div class="hero-foot"><span>CAMBODIA · [CONFIRM CLUB LOCATION]</span><span>SCROLL TO EXPLORE ↓</span></div></section>
-<div class="ticker">PASSION　✦　RESPECT　✦　TEAMWORK　✦　DISCIPLINE　✦　COURAGE　✦　PASSION　✦　RESPECT</div>
-<section class="section light" id="club"><p class="kicker">01 / WHO WE ARE</p><div class="split"><h2>A CLUB WITH<br><em>CHARACTER.</em></h2><div><h3>More than a team. We are a community brought together by the love of football.</h3><p>Tos Leng Ball is built on commitment, respect, and the belief that we achieve more when we move as one. This is our story — and every player, supporter, and friend is part of it.</p><a class="under" href="#contact">BE PART OF THE JOURNEY ↗</a></div></div><div class="values"><article><b>01</b><h3>UNITY</h3><p>One team, one purpose. We stand together.</p></article><article><b>02</b><h3>DISCIPLINE</h3><p>We work hard, stay focused, and keep improving.</p></article><article><b>03</b><h3>RESPECT</h3><p>We respect the game, our opponents, and each other.</p></article></div></section>
-<section class="section squad" id="squad"><p class="kicker">02 / THE PEOPLE</p><div class="section-head"><h2>MEET THE <em>SQUAD.</em></h2><p>Every position matters.<br>Every player makes us stronger.</p></div><div class="players"><article><b>01</b><div class="silhouette">TLB</div><small>GOALKEEPER</small><h3>PLAYER NAME</h3><label>CAPTAIN · [CONFIRM]</label></article><article><b>02</b><div class="silhouette">TLB</div><small>DEFENDER</small><h3>PLAYER NAME</h3><label>ADD PLAYER DETAILS</label></article><article><b>03</b><div class="silhouette">TLB</div><small>MIDFIELDER</small><h3>PLAYER NAME</h3><label>ADD PLAYER DETAILS</label></article><article><b>04</b><div class="silhouette">TLB</div><small>FORWARD</small><h3>PLAYER NAME</h3><label>ADD PLAYER DETAILS</label></article></div><p class="note">Sample player cards. Replace names, numbers, positions, and photos with confirmed club information.</p></section>
-<section class="section light" id="fixtures"><p class="kicker">03 / THE ACTION</p><div class="section-head"><h2>UP NEXT. <em>GAME ON.</em></h2><p>Stay ready. Support the team.<br>Every match is a new chapter.</p></div><div class="match"><header>NEXT FIXTURE <span>DATE / TIME TO BE CONFIRMED</span></header><div class="versus"><div><img src="./assets/tos-leng-ball-crest.svg" alt=""><b>TOS LENG<br>BALL</b></div><strong>VS<small>UPCOMING MATCH</small></strong><div><i>?</i><b>OPPONENT<br>TEAM</b></div></div><footer>VENUE: [ADD MATCH VENUE] <span>FIXTURE DETAILS TO BE CONFIRMED</span></footer></div><p class="note">Fixture placeholder. Add confirmed opponent, date, kick-off time, venue, and result.</p></section>
-<section class="section" id="news"><p class="kicker">04 / FROM THE CLUB</p><div class="section-head"><h2>CLUB <em>UPDATES.</em></h2><p>Stories, announcements, and moments<br>from around the club.</p></div><div class="news"><article><div class="news-art">TLB / CLUB NEWS</div><small>CLUB ANNOUNCEMENT · [DATE]</small><h3>THE JOURNEY STARTS HERE.</h3><p>Share your latest club announcement, season update, or team story here.</p></article><article><div class="news-art alt">TLB / MATCHDAY</div><small>MATCHDAY · [DATE]</small><h3>READY FOR THE NEXT CHALLENGE.</h3><p>Add match reports, training updates, and highlights.</p></article></div></section>
-<section class="section light" id="gallery"><p class="kicker">05 / MOMENTS TO REMEMBER</p><div class="section-head"><h2>THE CLUB <em>IN FRAME.</em></h2><p>Training. Matchday. Team spirit.<br>Your photos belong here.</p></div><div class="gallery"><div>01 / TRAINING</div><div>02 / MATCHDAY</div><div>03 / TEAM</div></div><p class="note">Photo placeholders. Add approved club photography before publishing.</p></section>
-<section class="section contact" id="contact"><div><p class="kicker">06 / JOIN THE MOVEMENT</p><h2>LET'S PLAY<br><em>TOGETHER.</em></h2><p>Want to connect with the club, ask about joining, or arrange a friendly match? Send us a message.</p></div><form (submit)="prepareContact($event, name.value, email.value, message.value)"><label for="name">YOUR NAME</label><input #name id="name" name="name" required placeholder="Enter your name"><label for="email">EMAIL ADDRESS</label><input #email id="email" name="email" type="email" required placeholder="you@example.com"><label for="message">YOUR MESSAGE</label><textarea #message id="message" name="message" required rows="4" placeholder="How can we help?"></textarea><button class="btn" type="submit">PREPARE MESSAGE ↗</button><small>Demo form. Add the club's real email or form service before launch.</small></form></section>
+
+<main id="main">
+<!-- opening: club line, a long statement as the h1, two links and a wide photo of a team huddle (animation: scene:opening) -->
+<section id="opening" data-8b-section="opening" aria-labelledby="opening-title">
+  
+  <div class="opening__second">
+    <p class="m-text-4 opening__club">TOS LENG BALL Club · [CLUB LOCATION TO BE CONFIRMED] · EST. [YEAR TO BE CONFIRMED]</p>
+    <h1 class="m-text-5 opening__statement" id="opening-title">We’re a community football club for [CLUB INTRODUCTION AND AGE RANGE TO BE CONFIRMED]. Nobody is cut, nobody spends a season on the bench, and every coach on our touchline is a trained volunteer who stays.</h1>
+    <div class="opening__actions">
+      <a class="m-btn" href="#squads"><span class="m-btn__label">Find your squad</span><span class="m-btn__mark" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></a>
+      <a class="m-link" href="#promises">Read our four promises</a>
+    </div>
+    <figure class="opening__huddle"><img fetchpriority="high" src="https://images.unsplash.com/photo-1529929344488-5e812ddb6e2a?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MXx8dGVhbSUyMGh1ZGRsZSUyMHNvY2NlcnxlbnwxfDB8fHwxNzkxNDYyNTgxfDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=1170&q=60" alt="A girls' team in a huddle on the pitch before kick-off" width="6000" height="4000"></figure>
+  </div>
+</section>
+<!-- squads: four age-group cards dealt like a deck, each with a photo, days, a sentence and tags (animation: scene:squads) -->
+<section id="squads" data-8b-section="squads" aria-labelledby="squads-title">
+  <div class="squads__head">
+    <h2 class="m-text-2" id="squads-title" data-8b-motion="shift"><span class="line">Find your</span> <span class="line">squad</span></h2>
+    <p class="m-text squads__intro">[ADD CONFIRMED SQUAD AGE GROUPS, TRAINING DAYS AND SESSION DETAILS.]</p>
+  </div>
+  <div class="squads__room">
+  <ol class="squads__deck" data-8b-items data-8b-box="squads-deck@section">
+      <li class="squads__card" style="--squads-turn: -7deg">
+        <p class="m-text-4 squads__age">Under 6 to under 8</p>
+        <h3 class="m-text-3 squads__name">Mini Colts</h3>
+        <figure class="squads__photo"><img src="https://images.unsplash.com/photo-1680024439029-d7d4b7f4cba1?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NXx8c29jY2VyJTIwY29hY2glMjBraWRzfGVufDF8MHx8fDE3OTE0NjI1MTV8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=560&q=60" alt="Young children in orange bibs chasing the ball on a dusty pitch" width="9504" height="6336" loading="lazy"></figure>
+        <p class="m-text-6 squads__days">[TRAINING DAYS AND TIMES TO BE CONFIRMED]</p>
+        <p class="m-text squads__text">Fun-first football in tiny teams, on short pitches with soft balls and a lot of noise.</p>
+        <ul class="squads__tags"><li class="m-tag">Mixed</li><li class="m-tag">4 v 4</li><li class="m-tag">No league</li></ul>
+      </li>
+      <li class="squads__card" style="--squads-turn: 5deg">
+        <p class="m-text-4 squads__age">Under 9 to under 12</p>
+        <h3 class="m-text-3 squads__name">Juniors</h3>
+        <figure class="squads__photo"><img src="https://images.unsplash.com/photo-1609422644211-a85c36ee36a7?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Mnx8Y2hpbGRyZW4lMjBmb290YmFsbCUyMHRlYW18ZW58MXwwfHx8MTc5MTQ2MjUxM3ww&ixlib=rb-4.1.0&auto=format&fit=crop&w=560&q=60" alt="A boy in a blue shirt dribbling between players in red" width="5184" height="3456" loading="lazy"></figure>
+        <p class="m-text-6 squads__days">[TRAINING DAYS AND TIMES TO BE CONFIRMED]</p>
+        <p class="m-text squads__text">Our first league teams. Everyone plays at least half of every match, every single week.</p>
+        <ul class="squads__tags"><li class="m-tag">Mixed</li><li class="m-tag">7 v 7 to 9 v 9</li><li class="m-tag">League</li></ul>
+      </li>
+      <li class="squads__card" style="--squads-turn: -3deg">
+        <p class="m-text-4 squads__age">Under 13 to under 16</p>
+        <h3 class="m-text-3 squads__name">Youth</h3>
+        <figure class="squads__photo"><img src="https://images.unsplash.com/photo-1621998014874-a6edfb5f9bc7?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8OHx8eW91dGglMjBmb290YmFsbCUyMG1hdGNofGVufDF8MHx8fDE3OTE0NjI1MTB8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=560&q=60" alt="Teenage players in orange and white contesting the ball in a match" width="5496" height="3670" loading="lazy"></figure>
+        <p class="m-text-6 squads__days">[TRAINING DAYS AND TIMES TO BE CONFIRMED]</p>
+        <p class="m-text squads__text">Eleven-a-side with real tactics, county cup runs and a coach who knows your name.</p>
+        <ul class="squads__tags"><li class="m-tag">11 v 11</li><li class="m-tag">County cup</li><li class="m-tag">Two levels</li></ul>
+      </li>
+      <li class="squads__card" style="--squads-turn: 8deg">
+        <p class="m-text-4 squads__age">Under 10 to under 18</p>
+        <h3 class="m-text-3 squads__name">Girls</h3>
+        <figure class="squads__photo"><img src="https://images.unsplash.com/photo-1567989995326-46ed902b0494?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NHx8dGVhbSUyMGh1ZGRsZSUyMHNvY2NlcnxlbnwxfDB8fHwxNzkxNDYyNTgxfDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=560&q=60" alt="A girls’ team in white celebrating a goal together" width="6000" height="4000" loading="lazy"></figure>
+        <p class="m-text-6 squads__days">[TRAINING DAYS AND TIMES TO BE CONFIRMED]</p>
+        <p class="m-text squads__text">Six girls-only teams, a girl-led committee and the loudest touchline in Leeds.</p>
+        <ul class="squads__tags"><li class="m-tag">Girls only</li><li class="m-tag">Six teams</li><li class="m-tag">Beginners welcome</li></ul>
+      </li>
+  </ol>
+  </div>
+</section>
+
+<!-- week: pinned sideways track of seven club days, each with a huge day name behind a photo card (animation: scene:week) -->
+<section id="week" data-8b-section="week" aria-labelledby="week-title">
+  <div class="week-stage-room"><div class="week__stage" data-8b-box="week-stage@section">
+    <div class="week__rail" data-8b-box="week-rail@section">
+      <div class="week__head">
+        <h2 class="m-text-2" id="week-title"><span class="line">Seven days</span> <span class="line">at TOS LENG BALL</span></h2>
+        <p class="m-text week__intro">The floodlights are on six nights a week. This is what a week at the ground looks like, from the first cones to the last huddle.</p>
+      </div>
+      <ol class="week__track" data-8b-items data-8b-fixed="7" data-8b-box="week-track@section">
+        <li class="week__day">
+          <p class="week__big" aria-hidden="true">Mon</p>
+          <figure class="week__photo"><img src="https://images.unsplash.com/photo-1615912022073-91312960eff3?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Nnx8Z2lybHMlMjBzb2NjZXJ8ZW58MXwxfHx8MTc5MTQ2MjUxMXww&ixlib=rb-4.1.0&auto=format&fit=crop&w=560&q=60" alt="A girl in a black kit striking the ball on an artificial pitch" width="4000" height="6000" loading="lazy"></figure>
+          <p class="m-text-4 week__label">Monday</p>
+          <h3 class="m-text-3 week__title">Girls’ night</h3>
+          <p class="m-text week__text">[ADD CONFIRMED MONDAY CLUB ACTIVITIES.]</p>
+        </li>
+        <li class="week__day">
+          <p class="week__big" aria-hidden="true">Tue</p>
+          <figure class="week__photo"><img src="https://images.unsplash.com/photo-1597630907602-356d09900200?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MXx8Z29hbGtlZXBlciUyMGdsb3Zlc3xlbnwxfDF8fHwxNzkxNDYyNTg2fDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=560&q=60" alt="A teenage goalkeeper in a green shirt holding the ball out in both gloves" width="4000" height="6000" loading="lazy"></figure>
+          <p class="m-text-4 week__label">Tuesday</p>
+          <h3 class="m-text-3 week__title">Keeper school</h3>
+          <p class="m-text week__text">[ADD CONFIRMED TUESDAY CLUB ACTIVITIES.]</p>
+        </li>
+        <li class="week__day">
+          <p class="week__big" aria-hidden="true">Wed</p>
+          <figure class="week__photo"><img src="https://images.unsplash.com/photo-1569242595722-23f071ac6991?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Mnx8Zm9vdGJhbGwlMjB0cmFpbmluZyUyMGNvbmVzfGVufDF8MHx8fDE3OTE0NjI1ODN8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=1050&q=60" alt="Orange training cones on the grass beside a player’s boots" width="5443" height="3629" loading="lazy"></figure>
+          <p class="m-text-4 week__label">Wednesday</p>
+          <h3 class="m-text-3 week__title">Mini Colts</h3>
+          <p class="m-text week__text">[ADD CONFIRMED WEDNESDAY CLUB ACTIVITIES.]</p>
+        </li>
+        <li class="week__day">
+          <p class="week__big" aria-hidden="true">Thu</p>
+          <figure class="week__photo"><img src="https://images.unsplash.com/photo-1724414450740-58299b203161?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MXx8bXVkZHklMjBmb290YmFsbCUyMGJvb3RzfGVufDF8MHx8fDE3OTE0NjI1ODR8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=750&q=60" alt="A pile of colourful used football boots" width="5333" height="4000" loading="lazy"></figure>
+          <p class="m-text-4 week__label">Thursday</p>
+          <h3 class="m-text-3 week__title">Boot swap</h3>
+          <p class="m-text week__text">[ADD CONFIRMED THURSDAY CLUB ACTIVITIES.]</p>
+        </li>
+        <li class="week__day">
+          <p class="week__big" aria-hidden="true">Fri</p>
+          <figure class="week__photo"><img src="https://images.unsplash.com/photo-1710789020364-a76c9517ea7e?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8OXx8c29jY2VyJTIwY2VsZWJyYXRpb24lMjBraWRzfGVufDF8MHx8fDE3OTE0NjI1ODh8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=1050&q=60" alt="Teenagers celebrating together on a floodlit pitch at night" width="5472" height="3648" loading="lazy"></figure>
+          <p class="m-text-4 week__label">Friday</p>
+          <h3 class="m-text-3 week__title">Futsal night</h3>
+          <p class="m-text week__text">[ADD CONFIRMED FRIDAY CLUB ACTIVITIES.]</p>
+        </li>
+        <li class="week__day">
+          <p class="week__big" aria-hidden="true">Sat</p>
+          <figure class="week__photo"><img src="https://images.unsplash.com/photo-1598907518593-3c70d5f36130?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8OXx8c29jY2VyJTIwY29hY2glMjBraWRzfGVufDF8MHx8fDE3OTE0NjI1MTV8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=840&q=60" alt="A player in an orange bib taking a throw-in" width="6000" height="4000" loading="lazy"></figure>
+          <p class="m-text-4 week__label">Saturday</p>
+          <h3 class="m-text-3 week__title">Matchday</h3>
+          <p class="m-text week__text">[ADD CONFIRMED MATCHDAY SCHEDULE AND CLUB ACTIVITIES.]</p>
+        </li>
+        <li class="week__day">
+          <p class="week__big" aria-hidden="true">Sun</p>
+          <figure class="week__photo"><img src="https://images.unsplash.com/photo-1670299160449-58cccb9545ff?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8OHx8dGVhbSUyMGh1ZGRsZSUyMHNvY2NlcnxlbnwxfDB8fHwxNzkxNDYyNTgyfDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=1050&q=60" alt="Players’ hands, one in a goalkeeper glove, stacked in a huddle" width="3936" height="2624" loading="lazy"></figure>
+          <p class="m-text-4 week__label">Sunday</p>
+          <h3 class="m-text-3 week__title">Hands in</h3>
+          <p class="m-text week__text">[ADD CONFIRMED SUNDAY CLUB ACTIVITIES.]</p>
+        </li>
+      </ol>
+    </div>
+  </div><div class="week-stage-room-space" aria-hidden="true" hidden></div></div>
+</section>
+
+<!-- promises: four club promises, each a big line that a black field sweeps across, with a sentence (animation: scene:promises) -->
+<section id="promises" data-8b-section="promises" aria-labelledby="promises-title">
+  <div class="promises__head">
+    <h2 class="m-text-2" id="promises-title" data-8b-motion="shift"><span class="line">Four</span> <span class="line">promises</span></h2>
+    <p class="m-text promises__intro">Written by parents in 1987 and still pinned to the clubhouse door. Every coach signs them before their first session.</p>
+  </div>
+  <ol class="promises__list" data-8b-items data-8b-fixed="4">
+    <li class="promises__item">
+      <div class="promises__band"><span class="promises__field" aria-hidden="true"></span><p class="promises__line" style="--len:16">[CLUB PROMISE 1 TO BE CONFIRMED]</p></div>
+      <p class="m-text promises__text">[ADD THE CLUB'S CONFIRMED PLAYING-TIME POLICY.]</p>
+    </li>
+    <li class="promises__item">
+      <div class="promises__band"><span class="promises__field" aria-hidden="true"></span><p class="promises__line" style="--len:19">[CLUB PROMISE 2 TO BE CONFIRMED]</p></div>
+      <p class="m-text promises__text">[ADD THE CLUB'S CONFIRMED SQUAD SELECTION POLICY.]</p>
+    </li>
+    <li class="promises__item">
+      <div class="promises__band"><span class="promises__field" aria-hidden="true"></span><p class="promises__line" style="--len:18">[CLUB PROMISE 3 TO BE CONFIRMED]</p></div>
+      <p class="m-text promises__text">[ADD THE CLUB'S CONFIRMED KIT POLICY.]</p>
+    </li>
+    <li class="promises__item">
+      <div class="promises__band"><span class="promises__field" aria-hidden="true"></span><p class="promises__line" style="--len:17">[CLUB PROMISE 4 TO BE CONFIRMED]</p></div>
+      <p class="m-text promises__text">[ADD CONFIRMED COACHING COMMITMENTS.]</p>
+    </li>
+  </ol>
+</section>
+
+<!-- fixtures: this weekend's fixtures table: team, opponent, kick-off, ground -->
+<section id="fixtures" data-8b-section="fixtures" aria-labelledby="fixtures-title">
+  <div class="fixtures__head">
+    <h2 class="m-text-2" id="fixtures-title" data-8b-motion="shift"><span class="line">This</span> <span class="line">weekend</span></h2>
+    <p class="m-text fixtures__intro">[FIXTURE DATES, HOME GROUND AND MATCH INFORMATION TO BE CONFIRMED.]</p>
+  </div>
+  <div class="fixtures__wrap" data-8b-motion="rise" data-8b-enter="92%">
+    <table class="fixtures__table m-text">
+      <caption class="visually-hidden">Fixtures for the weekend of 11 and 12 October</caption>
+      <thead class="m-text-6"><tr><th scope="col">Team</th><th scope="col">Opponent</th><th scope="col">Kick-off</th><th scope="col">Ground</th></tr></thead>
+      <tbody data-8b-items>
+        <tr><th scope="row" class="m-text-3">Under 9 Reds</th><td>[OPPONENT TO BE CONFIRMED]</td><td><time datetime="2026-10-11T09:00">Sat 9:00</time></td><td>Home, pitch 2</td></tr>
+        <tr><th scope="row" class="m-text-3">Under 10 Blues</th><td>[OPPONENT TO BE CONFIRMED]</td><td><time datetime="2026-10-11T09:00">Sat 9:00</time></td><td>Away</td></tr>
+        <tr><th scope="row" class="m-text-3">Under 11 Girls</th><td>[OPPONENT TO BE CONFIRMED]</td><td><time datetime="2026-10-11T10:30">Sat 10:30</time></td><td>Home, pitch 1</td></tr>
+        <tr><th scope="row" class="m-text-3">Under 12 Reds</th><td>[OPPONENT TO BE CONFIRMED]</td><td><time datetime="2026-10-11T10:30">Sat 10:30</time></td><td>Home, pitch 3</td></tr>
+        <tr><th scope="row" class="m-text-3">Under 13</th><td>[OPPONENT TO BE CONFIRMED]</td><td><time datetime="2026-10-11T12:00">Sat 12:00</time></td><td>Away</td></tr>
+        <tr><th scope="row" class="m-text-3">Under 14 Girls</th><td>[OPPONENT TO BE CONFIRMED]</td><td><time datetime="2026-10-12T10:00">Sun 10:00</time></td><td>Home, pitch 1</td></tr>
+        <tr><th scope="row" class="m-text-3">Under 16</th><td>[OPPONENT TO BE CONFIRMED]</td><td><time datetime="2026-10-12T11:00">Sun 11:00</time></td><td>Home, pitch 1</td></tr>
+        <tr><th scope="row" class="m-text-3">Under 18</th><td>[OPPONENT TO BE CONFIRMED]</td><td><time datetime="2026-10-12T13:00">Sun 13:00</time></td><td>Away</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<!-- coaches: four coaches as rows: first name and surname either side of a portrait, role and a quote (animation: scene:coaches) -->
+<section id="coaches" data-8b-section="coaches" aria-labelledby="coaches-title">
+  <div class="coaches__head">
+    <h2 class="m-text-2" id="coaches-title" data-8b-motion="shift"><span class="line">The</span> <span class="line">coaches</span></h2>
+    <p class="m-text coaches__intro">[ADD CONFIRMED COACHING TEAM DETAILS AND VERIFIED QUALIFICATIONS.]</p>
+  </div>
+  <ul class="coaches__list" data-8b-items data-8b-fixed="4">
+    <li class="coaches__row">
+      <h3 class="coaches__name"><span class="coaches__first">Karim</span> <span class="coaches__last">Haddad</span></h3>
+      <figure class="coaches__photo"><img alt="Portrait of [COACH NAME TO BE CONFIRMED], a bearded coach in a grey training top, arms folded" loading="lazy"></figure>
+      <p class="m-text-6 coaches__role">[COACH ROLE AND VERIFIED QUALIFICATIONS TO BE CONFIRMED]</p>
+      <p class="m-text coaches__quote">[COACH QUOTE TO BE CONFIRMED.]</p>
+    </li>
+    <li class="coaches__row">
+      <h3 class="coaches__name"><span class="coaches__first">Sam</span> <span class="coaches__last">Hartley</span></h3>
+      <figure class="coaches__photo"><img alt="Portrait of [COACH NAME TO BE CONFIRMED] in a white polo shirt, standing in front of a goal" loading="lazy"></figure>
+      <p class="m-text-6 coaches__role">[COACH ROLE AND VERIFIED QUALIFICATIONS TO BE CONFIRMED]</p>
+      <p class="m-text coaches__quote">[COACH QUOTE TO BE CONFIRMED.]</p>
+    </li>
+    <li class="coaches__row">
+      <h3 class="coaches__name"><span class="coaches__first">Megan</span> <span class="coaches__last">Price</span></h3>
+      <figure class="coaches__photo"><img alt="Portrait of [COACH NAME TO BE CONFIRMED] in a blue sports top" loading="lazy"></figure>
+      <p class="m-text-6 coaches__role">[COACH ROLE AND VERIFIED QUALIFICATIONS TO BE CONFIRMED]</p>
+      <p class="m-text coaches__quote">[COACH QUOTE TO BE CONFIRMED.]</p>
+    </li>
+    <li class="coaches__row">
+      <h3 class="coaches__name"><span class="coaches__first">Tom</span> <span class="coaches__last">Ashworth</span></h3>
+      <figure class="coaches__photo"><img alt="Portrait of [COACH NAME TO BE CONFIRMED] in a red jumper, leaning on the pitch fence" loading="lazy"></figure>
+      <p class="m-text-6 coaches__role">[COACH ROLE AND VERIFIED QUALIFICATIONS TO BE CONFIRMED]</p>
+      <p class="m-text coaches__quote">[COACH QUOTE TO BE CONFIRMED.]</p>
+    </li>
+  </ul>
+</section>
+
+<!-- join: four numbered steps from booking a session to the first match (animation: scene:join) -->
+<section id="join" data-8b-section="join" aria-labelledby="join-title">
+  <div class="join__head">
+    <h2 class="m-text-2" id="join-title" data-8b-motion="shift"><span class="line">How to</span> <span class="line">join in</span></h2>
+    <p class="m-text join__intro">[ADD THE CLUB'S CONFIRMED REGISTRATION PROCESS AND TIMELINE.]</p>
+  </div>
+  <div class="join__room">
+  <ol class="join__steps" data-8b-items data-8b-box="join-steps@section">
+    <li class="join__step">
+      <p class="join__num">1</p>
+      <h3 class="m-text-3 join__title">Book a session</h3>
+      <p class="m-text join__text">[ADD CONFIRMED FIRST-SESSION BOOKING INSTRUCTIONS.]</p>
+    </li>
+    <li class="join__step">
+      <p class="join__num">2</p>
+      <h3 class="m-text-3 join__title">Come and play</h3>
+      <p class="m-text join__text">[ADD WHAT NEW PLAYERS SHOULD BRING AND ANY EQUIPMENT SUPPORT.]</p>
+    </li>
+    <li class="join__step">
+      <p class="join__num">3</p>
+      <h3 class="m-text-3 join__title">Meet the squad</h3>
+      <p class="m-text join__text">[ADD CONFIRMED SQUAD INTRODUCTION PROCESS.]</p>
+    </li>
+    <li class="join__step">
+      <p class="join__num">4</p>
+      <h3 class="m-text-3 join__title">First match</h3>
+      <p class="m-text join__text">[ADD CONFIRMED FIRST-MATCH PROCESS.]</p>
+    </li>
+  </ol>
+  </div>
+</section>
+
+<!-- voices: a looping row of six parent and volunteer quote cards -->
+<section id="voices" data-8b-section="voices" aria-labelledby="voices-title">
+  <div class="voices__head">
+    <h2 class="m-text-2" id="voices-title" data-8b-motion="shift"><span class="line">From the</span> <span class="line">touchline</span></h2>
+  </div>
+  <div class="voices__row">
+    <ul class="voices__track" data-8b-motion="marquee" data-8b-items data-8b-copies="1 children">
+      <li class="voices__card">
+        <blockquote class="m-text-7 voices__quote"><p>[PARENT OR MEMBER TESTIMONIAL TO BE PROVIDED BY THE CLUB.]</p></blockquote>
+        <p class="m-text-4 voices__who">[NAME TO BE CONFIRMED]</p>
+        <p class="m-text-6 voices__role">[RELATIONSHIP TO CLUB TO BE CONFIRMED]</p>
+      </li>
+      <li class="voices__card">
+        <blockquote class="m-text-7 voices__quote"><p>[PARENT OR MEMBER TESTIMONIAL TO BE PROVIDED BY THE CLUB.]</p></blockquote>
+        <p class="m-text-4 voices__who">[NAME TO BE CONFIRMED]</p>
+        <p class="m-text-6 voices__role">[RELATIONSHIP TO CLUB TO BE CONFIRMED]</p>
+      </li>
+      <li class="voices__card">
+        <blockquote class="m-text-7 voices__quote"><p>[PARENT OR MEMBER TESTIMONIAL TO BE PROVIDED BY THE CLUB.]</p></blockquote>
+        <p class="m-text-4 voices__who">[NAME TO BE CONFIRMED]</p>
+        <p class="m-text-6 voices__role">[RELATIONSHIP TO CLUB TO BE CONFIRMED]</p>
+      </li>
+      <li class="voices__card">
+        <blockquote class="m-text-7 voices__quote"><p>[PARENT OR MEMBER TESTIMONIAL TO BE PROVIDED BY THE CLUB.]</p></blockquote>
+        <p class="m-text-4 voices__who">[NAME TO BE CONFIRMED]</p>
+        <p class="m-text-6 voices__role">[RELATIONSHIP TO CLUB TO BE CONFIRMED]</p>
+      </li>
+      <li class="voices__card">
+        <blockquote class="m-text-7 voices__quote"><p>[PARENT OR MEMBER TESTIMONIAL TO BE PROVIDED BY THE CLUB.]</p></blockquote>
+        <p class="m-text-4 voices__who">[NAME TO BE CONFIRMED]</p>
+        <p class="m-text-6 voices__role">[RELATIONSHIP TO CLUB TO BE CONFIRMED]</p>
+      </li>
+      <li class="voices__card">
+        <blockquote class="m-text-7 voices__quote"><p>[PARENT OR MEMBER TESTIMONIAL TO BE PROVIDED BY THE CLUB.]</p></blockquote>
+        <p class="m-text-4 voices__who">[NAME TO BE CONFIRMED]</p>
+        <p class="m-text-6 voices__role">[RELATIONSHIP TO CLUB TO BE CONFIRMED]</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- fees: three fee tiers as colour columns with a monthly price and a bursary line (animation: scene:fees) -->
+<section id="fees" data-8b-section="fees" aria-labelledby="fees-title">
+  <div class="fees__head">
+    <h2 class="m-text-2" id="fees-title" data-8b-motion="shift"><span class="line">What it</span> <span class="line">costs</span></h2>
+    <p class="m-text fees__intro">[ADD A TRANSPARENT DESCRIPTION OF WHAT MEMBERSHIP FEES COVER.]</p>
+  </div>
+  <div class="fees__stage">
+    <div class="fees__field fees__field--1" aria-hidden="true"></div>
+    <div class="fees__field fees__field--2" aria-hidden="true"></div>
+    <div class="fees__field fees__field--3" aria-hidden="true"></div>
+    <div class="fees__col fees__col--1">
+      <p class="m-text-4">[MEMBERSHIP TIER AND AGE RANGE TO BE CONFIRMED]</p>
+      <p class="fees__price"><span class="fees__amount">£12</span> <span class="m-text-6">a month</span></p>
+      <ul class="fees__list m-text"><li>[MEMBERSHIP BENEFIT TO BE CONFIRMED]</li><li>[MEMBERSHIP BENEFIT TO BE CONFIRMED]</li><li>[MEMBERSHIP BENEFIT TO BE CONFIRMED]</li></ul>
+    </div>
+    <div class="fees__col fees__col--2">
+      <p class="m-text-4">[MEMBERSHIP TIER AND AGE RANGE TO BE CONFIRMED]</p>
+      <p class="fees__price"><span class="fees__amount">£18</span> <span class="m-text-6">a month</span></p>
+      <ul class="fees__list m-text"><li>[MEMBERSHIP BENEFIT TO BE CONFIRMED]</li><li>[MEMBERSHIP BENEFIT TO BE CONFIRMED]</li><li>[MEMBERSHIP BENEFIT TO BE CONFIRMED]</li></ul>
+    </div>
+    <div class="fees__col fees__col--3">
+      <p class="m-text-4">[MEMBERSHIP TIER AND AGE RANGE TO BE CONFIRMED]</p>
+      <p class="fees__price"><span class="fees__amount">£22</span> <span class="m-text-6">a month</span></p>
+      <ul class="fees__list m-text"><li>[MEMBERSHIP BENEFIT TO BE CONFIRMED]</li><li>[MEMBERSHIP BENEFIT TO BE CONFIRMED]</li><li>[MEMBERSHIP BENEFIT TO BE CONFIRMED]</li></ul>
+    </div>
+  </div>
+  <div class="fees__bursary" data-8b-motion="rise" data-8b-enter="92%">
+    <p class="m-text-5">Money never decides who plays. One in five Colts is on a bursary, and nobody else ever knows.</p>
+    <a  class="m-btn" href="#contact"><span class="m-btn__label">Ask about a bursary</span><span class="m-btn__mark" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></a>
+  </div>
+</section>
+
+<!-- faq: six questions and answers in native <details> elements -->
+<section id="faq" data-8b-section="faq" aria-labelledby="faq-title">
+  <div class="faq__inner">
+    <h2 class="m-text-2" id="faq-title" data-8b-motion="shift"><span class="line">Parents</span> <span class="line">ask</span></h2>
+    <div class="faq__list" data-8b-items>
+      <details class="faq__item" data-8b-motion="rise" data-8b-enter="92%">
+        <summary class="faq__q"><span class="m-text-7">Can a beginner join the club?</span><span class="faq__icon" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1v12M1 7h12"/></svg></span></summary>
+        <p class="m-text faq__a">[ADD THE CLUB'S CONFIRMED BEGINNER POLICY.]</p>
+      </details>
+      <details class="faq__item" data-8b-motion="rise" data-8b-enter="92%">
+        <summary class="faq__q"><span class="m-text-7">What should they bring to the first session?</span><span class="faq__icon" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1v12M1 7h12"/></svg></span></summary>
+        <p class="m-text faq__a">[ADD CONFIRMED FIRST-SESSION EQUIPMENT REQUIREMENTS.]</p>
+      </details>
+      <details class="faq__item" data-8b-motion="rise" data-8b-enter="92%">
+        <summary class="faq__q"><span class="m-text-7">Do you hold trials?</span><span class="faq__icon" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1v12M1 7h12"/></svg></span></summary>
+        <p class="m-text faq__a">[ADD THE CLUB'S CONFIRMED TRIAL AND SELECTION POLICY.]</p>
+      </details>
+      <details class="faq__item" data-8b-motion="rise" data-8b-enter="92%">
+        <summary class="faq__q"><span class="m-text-7">How are the coaches checked?</span><span class="faq__icon" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1v12M1 7h12"/></svg></span></summary>
+        <p class="m-text faq__a">[ADD ONLY VERIFIED COACHING, SAFEGUARDING AND SUPERVISION INFORMATION.]</p>
+      </details>
+      <details class="faq__item" data-8b-motion="rise" data-8b-enter="92%">
+        <summary class="faq__q"><span class="m-text-7">Can parents stay and watch?</span><span class="faq__icon" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1v12M1 7h12"/></svg></span></summary>
+        <p class="m-text faq__a">[ADD CONFIRMED PARENT AND VISITOR ARRANGEMENTS.]</p>
+      </details>
+      <details class="faq__item" data-8b-motion="rise" data-8b-enter="92%">
+        <summary class="faq__q"><span class="m-text-7">How can I help the club?</span><span class="faq__icon" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1v12M1 7h12"/></svg></span></summary>
+        <p class="m-text faq__a">[ADD CONFIRMED VOLUNTEER OPPORTUNITIES.]</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- contact: three huge drifting rows of text, a free-session form and the ground, phone, email and hours (animation: scene:contact) -->
+<section id="contact" data-8b-section="contact" aria-labelledby="contact-title">
+  <h2 class="contact__rows" id="contact-title">
+    <span class="contact__row contact__row--1" style="--len:14"><span class="contact__text" data-8b-copies="2">Come and play.</span></span>
+    <span class="contact__row contact__row--2" style="--len:19"><span class="contact__text" data-8b-copies="2">First session free.</span></span>
+    <span class="contact__row contact__row--3" style="--len:17"><span class="contact__text" data-8b-copies="2">See you Saturday.</span></span>
+  </h2>
+  <div class="contact__body">
+    <form  class="contact__form" action="#" method="post" (submit)="submitRegistration($event)">
+      <h3 class="m-text-3">Book a free session</h3>
+      <div class="contact__fields">
+        <label class="m-field"><span class="m-field__label">Child’s first name</span><input class="m-field__input" name="child" type="text" autocomplete="off" required></label>
+        <label class="m-field"><span class="m-field__label">Squad</span><select class="m-field__input" name="squad" required>
+          <option value="">Choose a squad</option>
+          <option>Mini Colts, under 6 to under 8</option>
+          <option>Juniors, under 9 to under 12</option>
+          <option>Youth, under 13 to under 16</option>
+          <option>Girls, under 10 to under 18</option>
+        </select></label>
+        <label class="m-field"><span class="m-field__label">Parent’s email</span><input class="m-field__input" name="email" type="email" autocomplete="email" required></label>
+        <label class="m-field"><span class="m-field__label">Phone, if you prefer a call</span><input class="m-field__input" name="phone" type="tel" autocomplete="tel"></label>
+      </div>
+      <button class="m-btn" type="submit"><span class="m-btn__label">Book the session</span><span class="m-btn__mark" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></button>
+      
+    </form>
+    <div class="contact__info">
+      <div>
+        <p class="m-text-4 contact__label">The ground</p>
+        <address class="m-text">TOS LENG BALL Recreation Ground<br>Example Lane, Armley<br>[POSTCODE TO BE CONFIRMED]</address>
+      </div>
+      <div>
+        <p class="m-text-4 contact__label">Talk to us</p>
+        <p class="m-text"><a  class="m-link" href="#contact">[CLUB PHONE TO BE CONFIRMED]</a></p>
+        <p class="m-text"><a  class="m-link" href="#contact">[CLUB EMAIL TO BE CONFIRMED]</a></p>
+      </div>
+      <div>
+        <p class="m-text-4 contact__label">Clubhouse hours</p>
+        <ul class="m-text contact__times"><li>[WEEKDAY HOURS TO BE CONFIRMED]</li><li>[SATURDAY HOURS TO BE CONFIRMED]</li><li>[SUNDAY HOURS TO BE CONFIRMED]</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
 </main>
-<footer><a class="brand" href="#home"><img src="./assets/tos-leng-ball-crest.svg" alt=""><b>TOS LENG BALL<small>FOOTBALL CLUB</small></b></a><p>ONE CLUB. ONE FAMILY. ONE DREAM.</p><small>© {{ currentYear }} TOS LENG BALL · ALL RIGHTS RESERVED</small></footer>
-<button id="chat-launcher" class="chat-launcher" [attr.aria-expanded]="chatOpen()" type="button" (click)="toggleChat()">✦ ASK CLUB AI</button>
-<section id="chat-panel" class="chat-panel" [hidden]="!chatOpen()" aria-label="Tos Leng Ball AI assistant"><header><b>CLUB ASSISTANT</b><button id="chat-close" type="button" aria-label="Close" (click)="closeChat()">×</button></header><div id="chat-messages" class="chat-messages" aria-live="polite">@for (item of messages(); track $index) { <p [class.assistant]="item.role === 'assistant'" [class.user]="item.role === 'user'">{{ item.content }}</p> }</div><form (submit)="sendChat($event)"><label class="sr-only" for="chat-input">Your message</label><input id="chat-input" maxlength="2000" [value]="chatInput()" (input)="updateChatInput($event)" placeholder="Ask about the club..." required><button type="submit" [disabled]="sending()">{{ sending() ? 'SENDING…' : 'SEND ↗' }}</button></form><small>AI can make mistakes. Confirm official club information with the club.</small></section>
+
+<!-- footer: three link columns, a large club wordmark and a legal line -->
+<footer id="footer" data-8b-section="footer">
+  <div class="footer__cols">
+    <div data-8b-motion="rise" data-8b-enter="92%">
+      <p class="m-text-4 footer__head">Club</p>
+      <ul class="footer__list m-text">
+        <li><a class="m-link-2" href="#squads">Squads</a></li>
+        <li><a class="m-link-2" href="#week">The week</a></li>
+        <li><a class="m-link-2" href="#coaches">Coaches</a></li>
+        <li><a class="m-link-2" href="#fees">Fees and bursaries</a></li>
+      </ul>
+    </div>
+    <div data-8b-motion="rise" data-8b-enter="92%">
+      <p class="m-text-4 footer__head">Parents</p>
+      <ul class="footer__list m-text">
+        <li><a class="m-link-2" href="#fixtures">Fixtures</a></li>
+        <li><a class="m-link-2" href="#join">How to join</a></li>
+        <li><a class="m-link-2" href="#faq">Questions</a></li>
+        <li><a class="m-link-2" href="#contact">Volunteer with us</a></li>
+      </ul>
+    </div>
+    <div data-8b-motion="rise" data-8b-enter="92%">
+      <p class="m-text-4 footer__head">Follow</p>
+      <ul class="footer__list m-text">
+        <li><a  class="m-link-2" href="#contact">Instagram</a></li>
+        <li><a  class="m-link-2" href="#contact">Facebook</a></li>
+        <li><a  class="m-link-2" href="#contact">YouTube</a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="footer__mark" aria-hidden="true" style="--len:9">TOS LENG BALL</p>
+  <div class="footer__legal m-text-6">
+    <p>© 2026 TOS LENG BALL Club · Design: <a href="https://8b.com/" style="color:inherit" data-8b-credit>8B</a>. Run by volunteers EST. [YEAR TO BE CONFIRMED].</p>
+    <ul>
+      <li><a class="m-link-2" href="#faq">Safeguarding</a></li>
+      <li><a class="m-link-2" href="#contact">Privacy</a></li>
+    </ul>
+  </div>
+</footer>
