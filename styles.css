@@ -748,3 +748,7 @@ html { --ease-power3-out: linear(0, 0.0776 2%, 0.1542 4.1%, 0.2259 6.2%, 0.2929 
 
 /* Angular app shell: preserve the original template's full-bleed layout. */
 :host{display:block;}
+
+.nav__crest{width:30px;height:36px;object-fit:contain;flex:none}
+.contact__status{margin:1rem 0 0;color:var(--color-2);font-size:.9rem}
+.contact__status[hidden]{display:none}
