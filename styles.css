@@ -90,21 +90,35 @@
 
 @layer tokens {
 :root {
-  --color-1: #141414;
-  --color-2: #ff4d1f;
-  --color-3: #ece6d8;
-  --color-4: #f6f3ec;
-  --color-5: #5c5a55;
-  --color-6: #a7a194;
-  --font-1: "Pliant", "Pliant Fallback", "Arial Black", Arial, sans-serif;
-  --font-2: "Reddit Sans", "Reddit Sans Fallback", Arial, sans-serif;
+  /* TOS LENG BALL — premium football editorial palette */
+  --color-1: #0b281d;
+  --color-2: #d9a441;
+  --color-3: #e9f0e8;
+  --color-4: #fafaf7;
+  --color-5: #69736c;
+  --color-6: #929b94;
+  --green-primary: #123d2b;
+  --green-deep: #0b281d;
+  --green-secondary: #24563c;
+  --gold: #d9a441;
+  --gold-light: #f2d18a;
+  --surface-soft: #e9f0e8;
+  --surface-muted: #f3f5f1;
+  --surface-white: #ffffff;
+  --border-subtle: #e5e9e5;
+  --status-success: #23865a;
+  --status-warning: #d99a27;
+  --status-error: #d64545;
+  --status-info: #3679b8;
+  --font-1: "Space Grotesk", "Arial Black", Arial, sans-serif;
+  --font-2: "Inter", Arial, sans-serif;
   --shadow-1: 0 0 0 1px color-mix(in srgb, var(--color-1) 12%, transparent);
-  --shadow-2: 0 4px 0 -1px var(--color-2);
+  --shadow-2: 0 3px 0 -1px var(--gold);
   --shadow-3: 0 0 0 1px color-mix(in srgb, var(--color-6) 30%, transparent);
   --radius-1: 999px;
-  --radius-2: 18px;
+  --radius-2: 14px;
   --space-1: clamp(18px, 4.4vw, 64px);
-  --space-2: clamp(88px, 11vw, 160px);
+  --space-2: clamp(72px, 9vw, 136px);
 }
 }
 
@@ -753,4 +767,113 @@ html { --ease-power3-out: linear(0, 0.0776 2%, 0.1542 4.1%, 0.2259 6.2%, 0.2929 
 .contact__status{margin:1rem 0 0;color:var(--color-2);font-size:.9rem}
 .contact__status[hidden]{display:none}
 
-.coach-photo-placeholder{display:grid;place-items:center;width:100%;height:100%;min-height:10rem;padding:1rem;background:var(--color-1);color:var(--color-6);font:700 .65rem 'Reddit Sans',sans-serif;letter-spacing:.12em;text-align:center;border:1px dashed var(--color-6)}
+.coach-photo-placeholder{display:grid;place-items:center;width:100%;height:100%;min-height:10rem;padding:1rem;background:var(--color-1);color:var(--color-6);font:700 .65rem 'Inter',Arial,sans-serif;letter-spacing:.12em;text-align:center;border:1px dashed var(--color-6)}
+
+
+/* -------------------------------------------------------------------------
+   TOS LENG BALL design-system refinements
+   Shared by every existing section; content and Angular behavior stay intact.
+   ------------------------------------------------------------------------- */
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
+  body { background: var(--color-4); color: var(--color-1); }
+  ::selection { background: var(--gold-light); color: var(--green-deep); }
+  :focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
+}
+
+@layer atoms {
+  .m-btn {
+    background: var(--green-primary);
+    color: var(--surface-white);
+  }
+  .m-btn::before { background: var(--green-deep); }
+  .m-btn__mark { background: var(--gold); color: var(--green-deep); }
+  .m-btn-2 { background: var(--green-deep); color: var(--surface-white); }
+  .m-btn-2__mark { background: var(--gold); color: var(--green-deep); }
+  .m-tag { border-color: color-mix(in srgb, currentColor 48%, transparent); }
+  .m-field__input:focus-visible { border-bottom-color: var(--green-primary); box-shadow: 0 3px 0 -1px var(--gold); }
+}
+
+@layer sections {
+  #nav .nav__bar {
+    border: 1px solid var(--border-subtle);
+    background: color-mix(in srgb, var(--surface-white) 94%, transparent);
+    box-shadow: 0 10px 32px rgb(11 40 29 / 10%);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+  }
+  #nav .nav__mark { background: var(--gold); color: var(--green-deep); }
+  #nav #menu { background: var(--green-deep); }
+
+  #opening { background: var(--green-deep); }
+  #opening .opening__second { background: var(--green-deep); }
+  #opening .opening__club { color: var(--gold-light); }
+  #opening .opening__statement { max-width: 22ch; }
+  #opening .opening__huddle {
+    border: 1px solid rgb(242 209 138 / 28%);
+    background: var(--green-secondary);
+  }
+
+  #squads { background: var(--color-4); }
+  #squads .squads__card { border: 1px solid rgb(11 40 29 / 8%); }
+  #squads .squads__card:nth-child(4n + 1) { background: var(--gold); color: var(--green-deep); }
+  #squads .squads__card:nth-child(4n + 2),
+  #squads .squads__card:nth-child(4n + 4) { background: var(--green-deep); color: var(--surface-soft); }
+  #squads .squads__card:nth-child(4n + 3) { background: var(--surface-soft); color: var(--green-deep); }
+
+  #week { background: var(--green-deep); }
+  #week .week__label { color: var(--gold-light); }
+  #week .week__photo { border: 1px solid rgb(242 209 138 / 18%); }
+
+  #promises { background: var(--surface-soft); color: var(--green-deep); }
+  #promises .promises__field { background: var(--green-deep); }
+  #promises .promises__line {
+    background: linear-gradient(90deg, var(--green-deep) 0 var(--promises-a), var(--gold-light) var(--promises-a) var(--promises-b), var(--green-deep) var(--promises-b) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
+
+  #fixtures { background: var(--surface-white); }
+  #fixtures tbody th, #fixtures tbody td { border-color: var(--border-subtle); }
+
+  #coaches { background: var(--green-deep); }
+  #coaches .coaches__row { border-color: rgb(233 240 232 / 22%); }
+
+  #join { background: var(--gold); color: var(--green-deep); }
+  #join .join__steps,
+  #join .join__step,
+  #join .join__step + .join__step { border-color: rgb(11 40 29 / 36%); }
+
+  #voices { background: var(--surface-muted); }
+  #voices .voices__card { background: var(--green-deep); color: var(--surface-soft); }
+  #voices .voices__card:nth-child(3n + 2) { background: var(--gold-light); color: var(--green-deep); }
+  #voices .voices__card:nth-child(3n + 2) .voices__role { color: var(--green-secondary); }
+
+  #fees { background: var(--green-deep); }
+  #fees .fees__field--1 { background: var(--gold); }
+  #fees .fees__field--2 { background: var(--green-deep); }
+  #fees .fees__field--3 { background: var(--surface-soft); }
+
+  #faq { background: var(--surface-soft); color: var(--green-deep); }
+  #faq .faq__item { border-color: rgb(11 40 29 / 42%); }
+
+  #contact,
+  #footer { background: var(--green-deep); }
+  #contact .contact__row--1 { color: var(--gold); }
+  #contact .contact__row--3 { -webkit-text-stroke-color: var(--gold-light); }
+  #contact .contact__status { color: var(--gold-light); }
+  #footer .footer__mark { color: var(--surface-soft); }
+}
+
+@media (max-width: 760px) {
+  #opening .opening__statement { max-width: 18ch; }
+  #contact .contact__body { gap: 42px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}
