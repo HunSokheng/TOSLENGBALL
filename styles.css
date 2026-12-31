@@ -1060,3 +1060,22 @@ html { --ease-power3-out: linear(0, 0.0776 2%, 0.1542 4.1%, 0.2259 6.2%, 0.2929 
 @media (prefers-reduced-motion: reduce) {
   #faq .faq__icon { transition: none; }
 }
+
+
+/* Membership fees section: clear pricing disclosure and responsive editorial cards. */
+@layer sections {
+  #fees .fees__head { align-items: end; }
+  #fees .fees__intro { max-width: 54ch; line-height: 1.7; }
+  #fees .fees__col { min-width: 0; }
+  #fees .fees__amount { font-size: clamp(38px, 5vw, 68px); overflow-wrap: anywhere; }
+  #fees .fees__price { flex-wrap: wrap; gap: 8px 12px; }
+  #fees .fees__list { line-height: 1.65; }
+  #fees .fees__bursary .m-text-5 { max-width: 62ch; line-height: 1.7; }
+  #fees .fees__bursary .m-btn { justify-self: start; }
+}
+@media (max-width: 760px) {
+  #fees .fees__intro { max-width: none; }
+  #fees .fees__col { padding-inline: var(--space-1); }
+  #fees .fees__amount { font-size: clamp(34px, 11vw, 54px); }
+  #fees .fees__bursary { align-items: start; }
+}
