@@ -91,21 +91,23 @@
 @layer tokens {
 :root {
   /* TOS LENG BALL — premium football editorial palette */
-  --color-1: #0b281d;
-  --color-2: #d9a441;
-  --color-3: #e9f0e8;
-  --color-4: #fafaf7;
-  --color-5: #69736c;
-  --color-6: #929b94;
-  --green-primary: #123d2b;
-  --green-deep: #0b281d;
-  --green-secondary: #24563c;
-  --gold: #d9a441;
-  --gold-light: #f2d18a;
-  --surface-soft: #e9f0e8;
-  --surface-muted: #f3f5f1;
+  /* Official TOS LENG BALL navy / gold / cyan identity */
+  --color-1: #061a2e;
+  --color-2: #d7ae55;
+  --color-3: #f8fafc;
+  --color-4: #f2f5f8;
+  --color-5: #5d6b79;
+  --color-6: #8793a0;
+  --green-primary: #0b2a45;
+  --green-deep: #061a2e;
+  --green-secondary: #123a59;
+  --gold: #d7ae55;
+  --gold-light: #f1d58c;
+  --cyan: #22b8d4;
+  --surface-soft: #eaf1f6;
+  --surface-muted: #f2f5f8;
   --surface-white: #ffffff;
-  --border-subtle: #e5e9e5;
+  --border-subtle: #e1e7ed;
   --status-success: #23865a;
   --status-warning: #d99a27;
   --status-error: #d64545;
@@ -876,4 +878,83 @@ html { --ease-power3-out: linear(0, 0.0776 2%, 0.1542 4.1%, 0.2259 6.2%, 0.2929 
     scroll-behavior: auto !important;
     transition-duration: .01ms !important;
   }
+}
+
+
+/* TOS LENG BALL official brand refinement and testimonial component */
+@layer tokens {
+  :root {
+    --brand-navy: #061A2E;
+    --brand-club-navy: #0B2A45;
+    --brand-secondary-navy: #123A59;
+    --brand-gold: #D7AE55;
+    --brand-light-gold: #F1D58C;
+    --brand-cyan: #22B8D4;
+    --text-primary: #101D2B;
+    --text-secondary: #5D6B79;
+    --text-muted: #8793A0;
+    --brand-border: #E1E7ED;
+    --brand-radius-card: 16px;
+    --brand-shadow-card: 0 14px 36px rgb(6 26 46 / 8%);
+  }
+}
+@layer base {
+  body { color: var(--text-primary); background: #F2F5F8; }
+  :focus-visible { outline-color: var(--brand-cyan); }
+  .m-text-2 { font-size: clamp(2rem, 6vw, 5.5rem); line-height: .98; }
+  .m-text-3 { line-height: 1.12; }
+  .m-text { line-height: 1.65; }
+  .m-btn, .m-btn-2 { min-height: 52px; }
+  .nav__crest { width: clamp(38px, 4vw, 52px); height: auto; object-fit: contain; flex: none; }
+}
+@layer layout {
+  #nav, #footer { --color-1: var(--brand-navy); --color-2: var(--brand-gold); --color-3: #fff; }
+  #nav { background: var(--brand-navy); color: #fff; border-bottom: 1px solid rgb(241 213 140 / 22%); }
+  #nav .nav__name { color: #fff; letter-spacing: .06em; }
+  #nav .nav__links a[aria-current="page"] { color: var(--brand-light-gold); }
+  #footer { background: var(--brand-navy); color: #fff; }
+  #footer .footer__brand { display: flex; align-items: center; gap: clamp(18px, 4vw, 48px); }
+  #footer .footer__brand img { width: clamp(76px, 10vw, 124px); height: auto; object-fit: contain; }
+  #footer .footer__mark { color: #fff; }
+}
+@layer sections {
+  #voices { background: #EAF0F5; color: var(--brand-navy); overflow: hidden; }
+  #voices .voices__head { max-width: 1440px; margin: 0 auto clamp(28px, 4vw, 54px); padding-inline: clamp(22px, 5vw, 84px); }
+  #voices .voices__eyebrow, #voices .testimonial-empty__eyebrow { margin: 0 0 14px; color: #8A682D; font-weight: 800; letter-spacing: .16em; }
+  #voices .voices__heading-row { display: flex; align-items: end; justify-content: space-between; gap: 28px; }
+  #voices .voices__intro { max-width: 56ch; margin-top: 18px; color: var(--text-secondary); }
+  #voices .testimonial-carousel { padding: 0 clamp(22px, 5vw, 84px) 28px; }
+  #voices .testimonial-track { display: grid; grid-auto-columns: minmax(270px, calc((100% - 48px) / 3)); grid-auto-flow: column; gap: 24px; overflow-x: auto; overscroll-behavior-inline: contain; scroll-snap-type: x mandatory; scroll-padding-inline: 2px; scrollbar-width: thin; scrollbar-color: var(--brand-gold) transparent; padding: 3px 3px 18px; }
+  #voices .testimonial-track:focus-visible { outline: 3px solid var(--brand-cyan); outline-offset: 5px; }
+  #voices .testimonial-card { display: flex; min-height: 300px; flex-direction: column; min-width: 0; padding: clamp(22px, 2.5vw, 34px); border: 1px solid var(--brand-border); border-radius: var(--brand-radius-card); background: #fff; box-shadow: var(--brand-shadow-card); scroll-snap-align: start; }
+  #voices .testimonial-quote-mark { color: #B68B3D; font: 700 52px/.8 Georgia, serif; }
+  #voices .testimonial-quote { margin: 20px 0 28px; color: var(--brand-navy); font: 600 clamp(18px, 1.7vw, 23px)/1.45 var(--font-1); }
+  #voices .testimonial-person { display: flex; align-items: center; gap: 13px; margin-top: auto; }
+  #voices .testimonial-avatar { width: 46px; height: 46px; flex: none; border-radius: 50%; object-fit: cover; }
+  #voices .testimonial-avatar--initials { display: grid; place-items: center; background: var(--brand-navy); color: var(--brand-light-gold); font-weight: 800; }
+  #voices .testimonial-name { color: var(--brand-navy); font-weight: 800; }
+  #voices .testimonial-role { margin-top: 3px; color: var(--text-secondary); font-size: 13px; }
+  #voices .testimonial-controls { display: flex; gap: 10px; flex: none; }
+  #voices .testimonial-control { display: grid; width: 46px; height: 46px; place-items: center; border: 1px solid rgb(6 26 46 / 25%); border-radius: 50%; background: #fff; color: var(--brand-navy); cursor: pointer; }
+  #voices .testimonial-control:hover { border-color: var(--brand-navy); background: var(--brand-navy); color: #fff; }
+  #voices .testimonial-control svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  #voices .testimonial-pagination { display: flex; justify-content: center; gap: 10px; padding-top: 14px; }
+  #voices .testimonial-dot { width: 9px; height: 9px; min-width: 9px; min-height: 9px; padding: 0; border: 0; border-radius: 50%; background: #AAB7C2; cursor: pointer; }
+  #voices .testimonial-dot.is-active { width: 26px; border-radius: 99px; background: var(--brand-navy); }
+  #voices .testimonial-empty { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(20px, 4vw, 52px); align-items: start; max-width: 1440px; margin: 0 auto; padding: clamp(32px, 6vw, 76px) clamp(22px, 5vw, 84px); border-top: 1px solid var(--brand-border); border-bottom: 1px solid var(--brand-border); background: #fff; }
+  #voices .testimonial-empty__mark { color: var(--brand-gold); font: 700 clamp(64px, 9vw, 112px)/.7 Georgia, serif; }
+  #voices .testimonial-empty h3 { margin: 0 0 16px; color: var(--brand-navy); font: 700 clamp(28px, 4vw, 48px)/1.08 var(--font-1); }
+  #voices .testimonial-empty p:last-child { max-width: 64ch; color: var(--text-secondary); line-height: 1.7; }
+}
+@media (max-width: 900px) {
+  #voices .testimonial-track { grid-auto-columns: minmax(260px, 48%); gap: 18px; }
+}
+@media (max-width: 600px) {
+  #voices .voices__heading-row { align-items: flex-start; flex-direction: column; }
+  #voices .testimonial-track { grid-auto-columns: minmax(250px, 88%); gap: 14px; }
+  #voices .testimonial-empty { grid-template-columns: 1fr; gap: 12px; }
+  #footer .footer__brand { align-items: flex-start; flex-direction: column; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #voices .testimonial-track { scroll-behavior: auto; }
 }
