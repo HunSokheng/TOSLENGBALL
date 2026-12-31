@@ -800,7 +800,7 @@ html { --ease-power3-out: linear(0, 0.0776 2%, 0.1542 4.1%, 0.2259 6.2%, 0.2929 
   #nav .nav__bar {
     border: 1px solid var(--border-subtle);
     background: color-mix(in srgb, var(--surface-white) 94%, transparent);
-    box-shadow: 0 10px 32px rgb(11 40 29 / 10%);
+    box-shadow: 0 10px 32px rgb(6 26 46 / 10%);
     -webkit-backdrop-filter: blur(16px);
     backdrop-filter: blur(16px);
   }
@@ -812,12 +812,12 @@ html { --ease-power3-out: linear(0, 0.0776 2%, 0.1542 4.1%, 0.2259 6.2%, 0.2929 
   #opening .opening__club { color: var(--gold-light); }
   #opening .opening__statement { max-width: 22ch; }
   #opening .opening__huddle {
-    border: 1px solid rgb(242 209 138 / 28%);
+    border: 1px solid rgb(241 213 140 / 28%);
     background: var(--green-secondary);
   }
 
   #squads { background: var(--color-4); }
-  #squads .squads__card { border: 1px solid rgb(11 40 29 / 8%); }
+  #squads .squads__card { border: 1px solid rgb(6 26 46 / 8%); }
   #squads .squads__card:nth-child(4n + 1) { background: var(--gold); color: var(--green-deep); }
   #squads .squads__card:nth-child(4n + 2),
   #squads .squads__card:nth-child(4n + 4) { background: var(--green-deep); color: var(--surface-soft); }
@@ -825,7 +825,7 @@ html { --ease-power3-out: linear(0, 0.0776 2%, 0.1542 4.1%, 0.2259 6.2%, 0.2929 
 
   #week { background: var(--green-deep); }
   #week .week__label { color: var(--gold-light); }
-  #week .week__photo { border: 1px solid rgb(242 209 138 / 18%); }
+  #week .week__photo { border: 1px solid rgb(241 213 140 / 18%); }
 
   #promises { background: var(--surface-soft); color: var(--green-deep); }
   #promises .promises__field { background: var(--green-deep); }
@@ -839,12 +839,12 @@ html { --ease-power3-out: linear(0, 0.0776 2%, 0.1542 4.1%, 0.2259 6.2%, 0.2929 
   #fixtures tbody th, #fixtures tbody td { border-color: var(--border-subtle); }
 
   #coaches { background: var(--green-deep); }
-  #coaches .coaches__row { border-color: rgb(233 240 232 / 22%); }
+  #coaches .coaches__row { border-color: rgb(234 241 246 / 22%); }
 
   #join { background: var(--gold); color: var(--green-deep); }
   #join .join__steps,
   #join .join__step,
-  #join .join__step + .join__step { border-color: rgb(11 40 29 / 36%); }
+  #join .join__step + .join__step { border-color: rgb(6 26 46 / 36%); }
 
   #voices { background: var(--surface-muted); }
   #voices .voices__card { background: var(--green-deep); color: var(--surface-soft); }
@@ -857,7 +857,7 @@ html { --ease-power3-out: linear(0, 0.0776 2%, 0.1542 4.1%, 0.2259 6.2%, 0.2929 
   #fees .fees__field--3 { background: var(--surface-soft); }
 
   #faq { background: var(--surface-soft); color: var(--green-deep); }
-  #faq .faq__item { border-color: rgb(11 40 29 / 42%); }
+  #faq .faq__item { border-color: rgb(6 26 46 / 42%); }
 
   #contact,
   #footer { background: var(--green-deep); }
