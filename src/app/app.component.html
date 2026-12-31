@@ -5,7 +5,7 @@
 <header id="nav" data-8b-section="navigation" data-8b-bar="hide" data-8b-bar-after="160px">
   <nav class="nav__bar" aria-label="Main">
     <a class="nav__brand" href="#opening" aria-label="TOS LENG BALL Club, back to the top">
-      <img class="nav__crest" src="assets/tos-leng-ball-crest.svg" alt="">
+      <img class="nav__crest" src="assets/tos-leng-ball-crest.svg" alt="" width="52" height="58" decoding="async">
       <span class="nav__name">TOS LENG BALL</span>
     </a>
     <ul class="nav__links">
@@ -262,45 +262,65 @@
   </div>
 </section>
 
-<!-- voices: a looping row of six parent and volunteer quote cards -->
+<!-- voices: authentic club-community testimonials; stays empty until approved quotes are supplied -->
 <section id="voices" data-8b-section="voices" aria-labelledby="voices-title">
   <div class="voices__head">
-    <h2 class="m-text-2" id="voices-title" data-8b-motion="shift"><span class="line">From the</span> <span class="line">touchline</span></h2>
+    <p class="m-text-6 voices__eyebrow">FROM THE TOUCHLINE</p>
+    <div class="voices__heading-row">
+      <div>
+        <h2 class="m-text-2" id="voices-title"><span class="line">Voices from</span> <span class="line">our community</span></h2>
+        <p class="m-text voices__intro">The people around the club make it what it is. Hear from parents, players and volunteers.</p>
+      </div>
+      @if (testimonials.length > 1) {
+        <div class="testimonial-controls" aria-label="Testimonial carousel controls">
+          <button class="testimonial-control" type="button" aria-label="Previous testimonial" (click)="moveTestimonial(-1)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+          </button>
+          <button class="testimonial-control" type="button" aria-label="Next testimonial" (click)="moveTestimonial(1)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+        </div>
+      }
+    </div>
   </div>
-  <div class="voices__row">
-    <ul class="voices__track" data-8b-motion="marquee" data-8b-items data-8b-copies="1 children">
-      <li class="voices__card">
-        <blockquote class="m-text-7 voices__quote"><p>[PARENT OR MEMBER TESTIMONIAL TO BE PROVIDED BY THE CLUB.]</p></blockquote>
-        <p class="m-text-4 voices__who">[NAME TO BE CONFIRMED]</p>
-        <p class="m-text-6 voices__role">[RELATIONSHIP TO CLUB TO BE CONFIRMED]</p>
-      </li>
-      <li class="voices__card">
-        <blockquote class="m-text-7 voices__quote"><p>[PARENT OR MEMBER TESTIMONIAL TO BE PROVIDED BY THE CLUB.]</p></blockquote>
-        <p class="m-text-4 voices__who">[NAME TO BE CONFIRMED]</p>
-        <p class="m-text-6 voices__role">[RELATIONSHIP TO CLUB TO BE CONFIRMED]</p>
-      </li>
-      <li class="voices__card">
-        <blockquote class="m-text-7 voices__quote"><p>[PARENT OR MEMBER TESTIMONIAL TO BE PROVIDED BY THE CLUB.]</p></blockquote>
-        <p class="m-text-4 voices__who">[NAME TO BE CONFIRMED]</p>
-        <p class="m-text-6 voices__role">[RELATIONSHIP TO CLUB TO BE CONFIRMED]</p>
-      </li>
-      <li class="voices__card">
-        <blockquote class="m-text-7 voices__quote"><p>[PARENT OR MEMBER TESTIMONIAL TO BE PROVIDED BY THE CLUB.]</p></blockquote>
-        <p class="m-text-4 voices__who">[NAME TO BE CONFIRMED]</p>
-        <p class="m-text-6 voices__role">[RELATIONSHIP TO CLUB TO BE CONFIRMED]</p>
-      </li>
-      <li class="voices__card">
-        <blockquote class="m-text-7 voices__quote"><p>[PARENT OR MEMBER TESTIMONIAL TO BE PROVIDED BY THE CLUB.]</p></blockquote>
-        <p class="m-text-4 voices__who">[NAME TO BE CONFIRMED]</p>
-        <p class="m-text-6 voices__role">[RELATIONSHIP TO CLUB TO BE CONFIRMED]</p>
-      </li>
-      <li class="voices__card">
-        <blockquote class="m-text-7 voices__quote"><p>[PARENT OR MEMBER TESTIMONIAL TO BE PROVIDED BY THE CLUB.]</p></blockquote>
-        <p class="m-text-4 voices__who">[NAME TO BE CONFIRMED]</p>
-        <p class="m-text-6 voices__role">[RELATIONSHIP TO CLUB TO BE CONFIRMED]</p>
-      </li>
-    </ul>
-  </div>
+  @if (testimonials.length > 0) {
+    <div class="testimonial-carousel">
+      <div #testimonialTrack class="testimonial-track" role="region" aria-label="Testimonials from the TOS LENG BALL community" aria-roledescription="carousel" tabindex="0" (scroll)="onTestimonialScroll()">
+        @for (item of testimonials; track item.id; let i = $index) {
+          <article class="testimonial-card" role="group" [attr.aria-label]="'Testimonial ' + (i + 1) + ' of ' + testimonials.length">
+            <span class="testimonial-quote-mark" aria-hidden="true">“</span>
+            <blockquote class="testimonial-quote">{{ item.quote }}</blockquote>
+            <div class="testimonial-person">
+              @if (item.imageUrl) {
+                <img class="testimonial-avatar" [src]="item.imageUrl" [alt]="item.imageAlt || ''" loading="lazy" decoding="async">
+              } @else {
+                <span class="testimonial-avatar testimonial-avatar--initials" aria-hidden="true">{{ item.initials }}</span>
+              }
+              <div>
+                <p class="testimonial-name">{{ item.name }}</p>
+                <p class="testimonial-role">{{ item.relationship }}@if (item.squad) { <span> · {{ item.squad }}</span> }</p>
+              </div>
+            </div>
+          </article>
+        }
+      </div>
+      <div class="testimonial-pagination" aria-label="Choose testimonial">
+        @for (item of testimonials; track item.id; let i = $index) {
+          <button type="button" class="testimonial-dot" [class.is-active]="activeTestimonialIndex() === i" [attr.aria-label]="'Show testimonial ' + (i + 1)" [attr.aria-current]="activeTestimonialIndex() === i ? 'true' : null" (click)="showTestimonial(i)"></button>
+        }
+      </div>
+      <p class="visually-hidden" aria-live="polite">Testimonial {{ activeTestimonialIndex() + 1 }} of {{ testimonials.length }}</p>
+    </div>
+  } @else {
+    <div class="testimonial-empty" role="status">
+      <span class="testimonial-empty__mark" aria-hidden="true">“</span>
+      <div>
+        <p class="testimonial-empty__eyebrow">OUR COMMUNITY, IN THEIR WORDS</p>
+        <h3>Every club has a story.<br>We’ll let our people tell ours.</h3>
+        <p>Community testimonials will appear here once the club has supplied and approved the quotes and names. No sample feedback is presented as real.</p>
+      </div>
+    </div>
+  }
 </section>
 
 <!-- fees: three fee tiers as colour columns with [PRICING DETAILS TO BE CONFIRMED]ly price and a bursary line (animation: scene:fees) -->
@@ -439,7 +459,7 @@
       </ul>
     </div>
   </div>
-  <p class="footer__mark" aria-hidden="true" style="--len:9">TOS LENG BALL</p>
+  <div class="footer__brand"><img src="assets/tos-leng-ball-crest.svg" alt="TOS LENG BALL official club crest" width="112" height="126" loading="lazy" decoding="async"><p class="footer__mark" aria-hidden="true" style="--len:9">TOS LENG BALL</p></div>
   <div class="footer__legal m-text-6">
     <p>© {{ currentYear }} TOS LENG BALL Club · Design: <a href="https://8b.com/" style="color:inherit" data-8b-credit>8B</a>. [CLUB OWNERSHIP OR OPERATING STATEMENT TO BE CONFIRMED].</p>
     <ul>
