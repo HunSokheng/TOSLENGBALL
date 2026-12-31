@@ -13,7 +13,7 @@
       <li><a class="m-link-2" href="#week">The week</a></li>
       <li><a class="m-link-2" href="#promises">Promises</a></li>
       <li><a class="m-link-2" href="#coaches">Coaches</a></li>
-      <li><a class="m-link-2" href="#voices">News</a></li>
+      <li><a class="m-link-2" href="#journal">News</a></li>
       <li><a class="m-link-2" href="#fees">Fees</a></li>
       <li><a class="m-link-2" href="#faq">FAQ</a></li>
     </ul>
@@ -28,7 +28,7 @@
       <li><a href="#promises">Promises</a></li>
       <li><a href="#fixtures">Fixtures</a></li>
       <li><a href="#coaches">Coaches</a></li>
-      <li><a href="#voices">News & stories</a></li>
+      <li><a href="#journal">News & stories</a></li>
       <li><a href="#join">Join in</a></li>
       <li><a href="#fees">Fees</a></li>
       <li><a href="#faq">FAQ</a></li>
@@ -265,12 +265,31 @@
 </section>
 
 <!-- voices: a looping row of six parent and volunteer quote cards -->
+<!-- voices: community testimonials, with a duplicated track for a seamless accessible marquee -->
 <section id="voices" data-8b-section="voices" aria-labelledby="voices-title">
+  <div class="voices__head">
+    <p class="m-text-6 voices__eyebrow">THE PEOPLE BEHIND THE BADGE</p>
+    <h2 class="m-text-2" id="voices-title" data-8b-motion="shift"><span class="line">From the</span> <span class="line">touchline</span></h2>
+    <p class="m-text voices__intro">Stories and perspectives from the families, players and volunteers who make the club.</p>
+  </div>
+  <div class="voices__row">
+    <ul class="voices__track is-looping" data-8b-motion="marquee" aria-label="Testimonials from parents and volunteers">
+      <li class="voices__card"><blockquote class="m-text-7 voices__quote"><p>“My daughter went from hiding behind my legs to captaining the under 11 girls in two seasons.”</p></blockquote><p class="m-text-4 voices__who">Aisha Rahman</p><p class="m-text-6 voices__role">Parent, under 11 girls</p></li>
+      <li class="voices__card"><blockquote class="m-text-7 voices__quote"><p>“Nobody ever asked if he was good enough. They only asked if he’d brought his shin pads.”</p></blockquote><p class="m-text-4 voices__who">Mark Feeney</p><p class="m-text-6 voices__role">Parent, under 9 reds</p></li>
+      <li class="voices__card"><blockquote class="m-text-7 voices__quote"><p>“I joined at six and now I coach the minis. The clubhouse tea is still terrible.”</p></blockquote><p class="m-text-4 voices__who">Ellis Barker</p><p class="m-text-6 voices__role">Former player, Mini Colts coach</p></li>
+      <li class="voices__card"><blockquote class="m-text-7 voices__quote"><p>“Equal minutes sounded soft to me. Then I watched every kid on that pitch get better.”</p></blockquote><p class="m-text-4 voices__who">Joanne Whitaker</p><p class="m-text-6 voices__role">Parent, under 12 blues</p></li>
+      <li class="voices__card"><blockquote class="m-text-7 voices__quote"><p>“The best Saturday mornings of my week, and I’m only the one who washes the bibs.”</p></blockquote><p class="m-text-4 voices__who">Priya Shah</p><p class="m-text-6 voices__role">Volunteer kit manager</p></li>
+      <li class="voices__card"><blockquote class="m-text-7 voices__quote"><p>“They lent us boots on day one and never once made it awkward.”</p></blockquote><p class="m-text-4 voices__who">Daniel Okoro</p><p class="m-text-6 voices__role">Parent, under 7 Mini Colts</p></li>
+    </ul>
+  </div>
+</section>
+
+<section id="journal" data-8b-section="journal" aria-labelledby="journal-title">
   <div class="voices__head">
     <p class="m-text-6 voices__eyebrow">THE CLUB JOURNAL</p>
     <div class="voices__heading-row">
       <div>
-        <h2 class="m-text-2" id="voices-title"><span class="line">From the</span> <span class="line">touchline</span></h2>
+        <h2 class="m-text-2" id="journal-title"><span class="line">From the</span> <span class="line">touchline</span></h2>
         <p class="m-text voices__intro">Latest news, match reports and stories from the TOS LENG BALL community.</p>
       </div>
       @if (newsArticles.length > 0) {
