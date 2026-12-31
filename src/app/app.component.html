@@ -292,7 +292,7 @@
             <blockquote class="testimonial-quote">{{ item.quote }}</blockquote>
             <div class="testimonial-person">
               @if (item.imageUrl) {
-                <img class="testimonial-avatar" [src]="item.imageUrl" [alt]="item.imageAlt || ''" loading="lazy" decoding="async">
+                <img class="testimonial-avatar" [src]="item.imageUrl" [alt]="item.imageAlt || ''" width="48" height="48" loading="lazy" decoding="async">
               } @else {
                 <span class="testimonial-avatar testimonial-avatar--initials" aria-hidden="true">{{ item.initials }}</span>
               }
