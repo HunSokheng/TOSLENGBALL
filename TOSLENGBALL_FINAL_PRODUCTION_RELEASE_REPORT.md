@@ -181,3 +181,51 @@ No Cloudflare setting, DNS record or production deployment was changed.
 Do not merge PR #4 or deploy to production. Do not deploy the Worker. Keep PR #1 and its security branch separate.
 
 No production changes, DNS changes, PR merges, branch resets or force-pushes were made during this audit.
+
+
+---
+
+## Current re-verification — 2026-12-31 (latest connector/API inspection)
+
+This section supersedes conflicting historical statements above where noted.
+
+### Repository and pull requests
+- Repository metadata: **PASS** — `HunSokheng/TOSLENGBALL`, repository ID `1517550491`, default branch `main`, public and not archived.
+- UI PR #4: **PASS** — open, draft, mergeable; base `main`; head branch `feature/tos-leng-ball-brand-ui`; current head `9e50c0dc937588c34a7595ff34b835e43974fe6c`.
+- Branch comparison: **PASS** — 12 commits ahead, 0 behind `main`; 12 commits total since merge base.
+- PR #1: **PASS** — open, draft, not merged; head branch `security/github-security-audit`; it was not modified.
+- Local Git status/remote/ignored files: **NOT VERIFIED** — no local checkout was available. GitHub branch and PR metadata were inspected instead.
+
+### Latest UI CI
+- Website CI run **52899630544** (historical display run #61), for UI head `9e50c0dc937588c34a7595ff34b835e43974fe6c): **PASS**.
+- Actual job steps all completed successfully: checkout, Node setup, dependency installation, Angular build, Worker syntax check, artifact upload.
+- Important limitation: the workflow still runs `npm install --no-audit --no-fund`, not `npm ci`; it has no lint, unit, browser, responsive or accessibility steps. CI success is not equivalent to full release validation.
+
+### Current UI branch source inspection
+- `package.json`: **PASS** — npm manifest exists; no `test` or `lint` scripts are configured.
+- `package-lock.json`: **BLOCKED** — GitHub contents API returned 404 for this path on the UI branch.
+- `angular.json`: **PASS** — Angular application builder, production default, output root `dist/tos-leng-ball-website`; expected browser output is consistent with the Pages destination.
+- UI branch `worker/src/worker.js`: **FAIL / NEEDS SECURITY PATCH** — still contains the older implementation using `request.json()`, declared Content-Length only, no explicit OPTIONS/preflight handler, no provider timeout and no verified rate limit.
+- Security branch `security/github-security-audit` Worker: **PARTIALLY FIXED** — contains a 12,000-byte bounded stream reader, strict JSON media-type parsing and constrained OPTIONS/preflight handling. It still lacks a provider AbortController timeout and an independently verified Cloudflare rate-limit rule. These are separate from PR #4 and must not be copied into the UI branch as an incidental change.
+- UI branch `cloudflare/_headers`: **NOT FOUND** — current contents API lookup returned 404. Do not claim HSTS/CSP headers are present in the UI branch based on the security PR's earlier report.
+- `src/index.html`: **PASS** for title, description, OG metadata and favicon references; OG image currently points to the low-resolution SVG wrapper, not a verified high-resolution original crest.
+- Club facts and remote Unsplash photography remain **BLOCKED / NOT VERIFIED** as described above.
+
+### Current Cloudflare Pages configuration — direct authenticated API read
+- Authenticated Cloudflare profile: **PASS** — connected profile is the user's account.
+- Account: `Hunsokheng676@gmail.com's Account`, account ID `2c7b8169482f9d1a72e493814e2200e0`.
+- Exact Pages project: **PASS** — `toslengball`, project ID `836fd0f7-91bb-4330-a040-efff10aeef97`.
+- Git connection: **PASS** — repository `HunSokheng/TOSLENGBALL`, repository ID `1517550491`.
+- Production branch: **PASS** — `main`.
+- Build command: **PASS** — `npm run build -- --configuration production`.
+- Build output: **PASS** — `dist/tos-leng-ball-website/browser`.
+- Domain: **PASS** — `toslengball.pages.dev`.
+- Preview branch setting: **BLOCKED for PR #4 preview** — custom allow-list currently contains `security/github-security-audit` and `ui/premium-football-design`; it does not contain `feature/tos-leng-ball-brand-ui`. No preview-setting mutation was made.
+- Environment variables: **NOT VERIFIED** — Pages API returned null/empty env var collections for preview and production.
+- Latest canonical production deployment: **PASS (metadata only)** — deployment `b49cf826-d815-486d-a6b6-2e5d88c05864`, commit `67440160cad1cc68d993c4729e1a14e1d5b6e494`, environment production, deploy stage success.
+- Latest overall deployment is a preview for unrelated branch `feature/touchline-editorial-cards` at commit `835f4b4931a8800a7790f39b59d0e4a868a0cf7d`; it is not the production deployment.
+- Live HTTP/browser verification: **NOT VERIFIED** — web open could not access the host and the execution container could not resolve the Pages hostname. No live headers, rendered page, assets or console were observed.
+- Historical statement that no TOSLENGBALL Pages project existed is superseded by this direct authenticated API result. The project exists and matches the intended repository.
+
+### Current release decision
+**NO-GO.** Critical gaps remain: high-resolution official crest, lockfile and dependency audit, meaningful unit tests/lint, UI preview access and browser/responsive/accessibility evidence, current UI branch Worker security gap if the Worker is part of the product, and live production verification. No production, DNS, Pages setting or Worker mutation was performed.
