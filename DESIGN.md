@@ -1,38 +1,45 @@
-# TOS LENG BALL Club — Design Direction
+# TOS LENG BALL Club — Official Brand Direction
 
-## Reference source
-The visual source of truth is the 8B Football Club Website Template distributed through 21st.dev:
-https://21st.dev/@8b/templates/football-club-website-template-with-skill-md-and-design-md-free-html-youth-club-site-for-ai-agents
-Live reference:
+## Reference structure
+The visual reference is the 8B / 21st.dev Football Club Website Template:
 https://football-club-website-template-with-skill-md-and-d-v1.21st.app/
-Upstream source:
-https://github.com/8bsite/football-club-website-template
 
-Retain the template's original structure, type hierarchy, poster-scale headings, alternating full-bleed sections, card composition, fixture table, form, navigation behavior, and scroll-driven scenes. Do not substitute another generic football design.
+Use its editorial hierarchy, section rhythm, bold football headlines, image-led squad and coach cards, match presentation, community testimonials, fees, FAQ and contact flow as inspiration. Do not copy its club identity, facts, names, quotes, imagery or location.
 
-## Brand
+## Official club identity
 - Club name: TOS LENG BALL Club.
-- Use the existing club crest at `assets/tos-leng-ball-crest.svg` for the favicon and brand mark where appropriate.
-- Do not invent the club's location, history, founding year, squad details, staff, fixtures, fees, testimonials or contact channels.
+- Official crest: `assets/tos-leng-ball-crest.svg`, an SVG wrapper containing the user-supplied transparent WebP artwork.
+- Preserve the supplied lion, football, shield, typography, navy, gold and cyan details. Do not redraw or recolor.
+- The original uploaded image remains the source; the web asset is a transparent derivative with white background pixels connected to the outside canvas removed.
 
-## Reference palette
-- Ink: #141414
-- Signal orange: #ff4d1f
-- Warm cream: #ece6d8
-- Page surface: #f6f3ec
-- Muted light-surface text: #5c5a55
-- Muted dark-surface text: #a7a194
+## Brand tokens
+- Deep navy: #061A2E
+- Club navy: #0B2A45
+- Secondary navy: #123A59
+- Gold: #D7AE55
+- Light gold: #F1D58C
+- Cyan: #22B8D4
+- White: #FFFFFF
+- Warm white: #F8FAFC
+- Light background: #F2F5F8
+- Main text: #101D2B
+- Secondary text: #5D6B79
+- Muted text: #8793A0
+- Border: #E1E7ED
+
+Colors are centralized in the global CSS token layer. Use navy for primary surfaces, gold sparingly for emphasis, and cyan for focus and small interactive accents.
 
 ## Typography
-- Display: Pliant, heavy and wide for navigation name, section headings, promise lines, fees and footer wordmark.
-- Body: Reddit Sans for body copy, labels, tables and form fields.
+- Display/headings: Space Grotesk, with system fallbacks.
+- Body/navigation/forms: Inter, with system fallbacks.
+- Responsive sizes use clamp() and body copy keeps comfortable line-height.
 
-## Motion and responsive behavior
-- Preserve upstream `data-8b-*` hooks and the motion runtime.
-- Respect `prefers-reduced-motion`.
-- Preserve the template's pinned squad deck, horizontal week track, promises, coach rows, join steps, testimonial loop and fees scene where supported.
-- Keep the static layout readable when scroll-driven animation support is unavailable.
-- Verify desktop, laptop, tablet and mobile widths; prevent horizontal overflow.
+## From the Touchline
+This is a community testimonial section, not news. Only club-supplied and approved quotes may be added. It has a data-driven carousel model, scroll-snap/touch behavior, previous/next controls, pagination and reduced-motion handling. It intentionally displays an honest empty state until approved testimonials are provided.
 
-## Content placeholders
-All unknown club facts must remain explicit editable placeholders. Do not leave Kilnfield demo names, claims, fixture data, coach identities, parent quotes, prices, contact details or location information presented as club facts.
+## Architecture and content integrity
+- Preserve Angular 22 standalone architecture, strict TypeScript, existing section IDs and the upstream `data-8b-*` motion hooks.
+- Keep the isolated motion runtime at `assets/8b-template-motion.js`.
+- Do not invent club history, player identities, age groups, training schedules, fixtures, scores, coach credentials, testimonials, fees, location or contact details.
+- Registration remains frontend-only validation and confirmation; it does not send or store personal information.
+- Do not deploy the Worker, change DNS or deploy production without separate owner approval.
