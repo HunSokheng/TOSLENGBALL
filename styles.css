@@ -905,7 +905,7 @@ html { --ease-power3-out: linear(0, 0.0776 2%, 0.1542 4.1%, 0.2259 6.2%, 0.2929 
   .m-text-3 { line-height: 1.12; }
   .m-text { line-height: 1.65; }
   .m-btn, .m-btn-2 { min-height: 52px; }
-  .nav__crest { width: clamp(38px, 4vw, 52px); height: auto; object-fit: contain; flex: none; }
+  .nav__crest { width: clamp(40px, 4vw, 52px); height: auto; object-fit: contain; flex: none; }
 }
 @layer layout {
   #nav, #footer { --color-1: var(--brand-navy); --color-2: var(--brand-gold); --color-3: #fff; }
@@ -914,7 +914,7 @@ html { --ease-power3-out: linear(0, 0.0776 2%, 0.1542 4.1%, 0.2259 6.2%, 0.2929 
   #nav .nav__links a[aria-current="page"] { color: var(--brand-light-gold); }
   #footer { background: var(--brand-navy); color: #fff; }
   #footer .footer__brand { display: flex; align-items: center; gap: clamp(18px, 4vw, 48px); }
-  #footer .footer__brand img { width: clamp(76px, 10vw, 124px); height: auto; object-fit: contain; }
+  #footer .footer__brand img { width: clamp(54px, 6vw, 64px); height: auto; object-fit: contain; }
   #footer .footer__mark { color: #fff; }
 }
 @layer sections {
