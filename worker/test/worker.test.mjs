@@ -87,3 +87,77 @@ test("returns a sanitized gateway error when the provider fails", async () => {
     globalThis.fetch = originalFetch;
   }
 });
+
+
+test("returns a successful reply and forwards only validated messages", async () => {
+  const originalFetch = globalThis.fetch;
+  let upstreamRequest;
+  globalThis.fetch = async (url, options) => {
+    upstreamRequest = { url, options, body: JSON.parse(options.body) };
+    return Response.json({ choices: [{ message: { content: "  Hello from the club.  " } }] });
+  };
+  try {
+    const response = await worker.fetch(
+      request("POST", JSON.stringify({ messages: [{ role: "user", content: " Hello " }] })),
+      env
+    );
+    assert.equal(response.status, 200);
+    assert.deepEqual(await response.json(), { reply: "Hello from the club." });
+    assert.equal(upstreamRequest.url, "https://api.openai.com/v1/chat/completions");
+    assert.deepEqual(upstreamRequest.body.messages.at(-1), { role: "user", content: "Hello" });
+    assert.equal(upstreamRequest.options.headers.authorization, "Bearer test-key");
+    assert.ok(upstreamRequest.options.signal);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
+test("rejects malformed JSON and unsupported content types", async () => {
+  const malformed = await worker.fetch(request("POST", "{not-json"), env);
+  assert.equal(malformed.status, 400);
+  const unsupported = await worker.fetch(
+    request("POST", JSON.stringify({ messages: [{ role: "user", content: "Hello" }] }), {
+      "content-type": "text/plain"
+    }),
+    env
+  );
+  assert.equal(unsupported.status, 415);
+});
+
+test("rejects missing origins and invalid message counts", async () => {
+  const missingOrigin = await worker.fetch(
+    request("POST", JSON.stringify({ messages: [{ role: "user", content: "Hello" }] }), {}, null),
+    env
+  );
+  assert.equal(missingOrigin.status, 403);
+  const tooMany = await worker.fetch(
+    request("POST", JSON.stringify({ messages: Array.from({ length: 11 }, () => ({ role: "user", content: "x" })) })),
+    env
+  );
+  assert.equal(tooMany.status, 400);
+});
+
+test("rejects conversations exceeding the aggregate character limit", async () => {
+  const messages = Array.from({ length: 5 }, () => ({ role: "user", content: "x".repeat(1_700) }));
+  const response = await worker.fetch(request("POST", JSON.stringify({ messages })), env);
+  assert.equal(response.status, 413);
+});
+
+test("does not expose upstream response bodies or credentials in error responses", async () => {
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = async () => new Response("secret diagnostic and test-key", { status: 500 });
+  try {
+    const response = await worker.fetch(
+      request("POST", JSON.stringify({ messages: [{ role: "user", content: "Hello" }] })),
+      env
+    );
+    const body = await response.text();
+    assert.equal(response.status, 502);
+    assert.equal(body.includes("secret diagnostic"), false);
+    assert.equal(body.includes("test-key"), false);
+    assert.equal(response.headers.get("cache-control"), "no-store");
+    assert.equal(response.headers.get("x-content-type-options"), "nosniff");
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
