@@ -44,8 +44,10 @@ export class AppComponent implements AfterViewInit {
     const slides = track?.querySelectorAll<HTMLElement>('.testimonial-card');
     if (!track || !slides?.length) return;
     const safeIndex = Math.max(0, Math.min(index, slides.length - 1));
+    const slide = slides[safeIndex];
+    if (!slide) return;
     this.activeTestimonialIndex.set(safeIndex);
-    slides[safeIndex].scrollIntoView({
+    slide.scrollIntoView({
       behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
       block: 'nearest',
       inline: 'start'
