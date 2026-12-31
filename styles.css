@@ -1308,3 +1308,96 @@ html { --ease-power3-out: linear(0, 0.0776 2%, 0.1542 4.1%, 0.2259 6.2%, 0.2929 
   #week .week__photo img { transition: none; }
   #week .week__day:hover .week__photo img { transform: none; }
 }
+
+
+/* Squad pathway cards — aligned with the TOS LENG BALL navy and gold identity. */
+@layer sections {
+  #squads .squads__head { max-width: 1440px; margin-inline: auto; }
+  #squads .squads__eyebrow {
+    margin: 0 0 14px;
+    color: #8A682D;
+    font-size: .75rem;
+    font-weight: 800;
+    letter-spacing: .18em;
+  }
+  #squads .squads__intro {
+    max-width: 48ch;
+    color: var(--text-secondary, #5D6B79);
+    line-height: 1.75;
+  }
+  #squads .squads__deck { align-items: stretch; }
+  #squads .squads__card {
+    min-width: 0;
+    gap: 13px;
+    padding: clamp(16px, 1.8vw, 24px);
+    border: 1px solid rgb(6 26 46 / 10%);
+    border-radius: var(--brand-radius-card, 16px);
+    box-shadow: var(--brand-shadow-card, 0 14px 36px rgb(6 26 46 / 8%));
+  }
+  #squads .squads__age {
+    font-size: .72rem;
+    font-weight: 800;
+    letter-spacing: .1em;
+    line-height: 1.5;
+    text-transform: uppercase;
+    opacity: .82;
+  }
+  #squads .squads__name {
+    min-height: 2.2em;
+    font-size: clamp(21px, 2vw, 29px);
+    line-height: 1.1;
+    overflow-wrap: anywhere;
+  }
+  #squads .squads__photo {
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border-radius: 10px;
+    background: var(--brand-secondary-navy, #123A59);
+  }
+  #squads .squads__photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 400ms ease;
+  }
+  #squads .squads__card:hover .squads__photo img { transform: scale(1.035); }
+  #squads .squads__days {
+    font-size: .76rem;
+    font-weight: 800;
+    line-height: 1.5;
+    opacity: .86;
+  }
+  #squads .squads__text {
+    font-size: .92rem;
+    line-height: 1.7;
+    opacity: .86;
+  }
+  #squads .squads__tags { gap: 7px; }
+  #squads .squads__tags .m-tag {
+    max-width: 100%;
+    padding: 6px 9px;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    font-size: .68rem;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+    opacity: .82;
+  }
+}
+@media (max-width: 1080px) {
+  #squads .squads__card { height: 100%; }
+}
+@media (max-width: 760px) {
+  #squads .squads__head { gap: 20px; }
+  #squads .squads__name { min-height: 0; }
+}
+@media (max-width: 560px) {
+  #squads .squads__deck { gap: 16px; }
+  #squads .squads__card { padding: 18px; }
+  #squads .squads__photo { aspect-ratio: 16 / 10; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #squads .squads__photo img { transition: none; }
+  #squads .squads__card:hover .squads__photo img { transform: none; }
+}
