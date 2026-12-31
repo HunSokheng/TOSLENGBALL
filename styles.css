@@ -1239,3 +1239,72 @@ html { --ease-power3-out: linear(0, 0.0776 2%, 0.1542 4.1%, 0.2259 6.2%, 0.2929 
 @media (prefers-reduced-motion: reduce) {
   #promises .promises__item, #promises .promises__band { transition: none !important; }
 }
+
+
+/* Weekly programme: refined seven-day editorial rail, with all schedule details kept factual. */
+@layer sections {
+  #week { color: #fff; }
+  #week .week__head { max-width: 700px; }
+  #week .week__eyebrow {
+    margin: 0 0 2px;
+    color: var(--brand-light-gold, #F1D58C);
+    font-size: .75rem;
+    font-weight: 800;
+    letter-spacing: .18em;
+  }
+  #week .week__intro {
+    max-width: 54ch;
+    color: rgb(255 255 255 / 76%);
+    line-height: 1.75;
+  }
+  #week .week__day {
+    min-width: 0;
+    gap: 12px;
+  }
+  #week .week__photo {
+    border: 1px solid rgb(241 213 140 / 24%);
+    border-radius: 3px;
+    background: #123A59;
+  }
+  #week .week__photo img {
+    display: block;
+    transition: transform 450ms ease;
+  }
+  #week .week__day:hover .week__photo img { transform: scale(1.035); }
+  #week .week__big {
+    color: transparent;
+    -webkit-text-stroke-color: rgb(241 213 140 / 56%);
+  }
+  #week .week__label {
+    margin-top: 8px;
+    color: var(--brand-light-gold, #F1D58C);
+    font-size: .72rem;
+    font-weight: 800;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+  }
+  #week .week__title {
+    color: #fff;
+    font-size: clamp(20px, 2vw, 28px);
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+  }
+  #week .week__text {
+    max-width: 34ch;
+    color: rgb(255 255 255 / 72%);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+  #week .week__day:focus-within .week__photo { outline: 2px solid var(--brand-light-gold, #F1D58C); }
+}
+@media (max-width: 760px) {
+  #week .week__head { width: min(560px, 86vw); }
+  #week .week__intro { font-size: 15px; }
+  #week .week__day { width: min(78vw, 340px); }
+  #week .week__photo { aspect-ratio: 4 / 5; }
+  #week .week__day:nth-child(even) .week__photo { aspect-ratio: 4 / 5; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #week .week__photo img { transition: none; }
+  #week .week__day:hover .week__photo img { transform: none; }
+}
