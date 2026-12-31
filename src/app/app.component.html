@@ -185,16 +185,26 @@
 <!-- fixtures: this weekend's fixtures table: team, opponent, kick-off, ground -->
 <section id="fixtures" data-8b-section="fixtures" aria-labelledby="fixtures-title">
   <div class="fixtures__head">
-    <h2 class="m-text-2" id="fixtures-title" data-8b-motion="shift"><span class="line">This</span> <span class="line">weekend</span></h2>
-    <p class="m-text fixtures__intro">[FIXTURE DATES, HOME GROUND AND MATCH INFORMATION TO BE CONFIRMED.]</p>
+    <h2 class="m-text-2" id="fixtures-title" data-8b-motion="shift"><span class="line">Matchday</span> <span class="line">fixtures</span></h2>
+    <p class="m-text fixtures__intro">The next TOS LENG BALL fixtures will be published here once match dates, opponents, kick-off times and venues have been confirmed. Please check with the club before travelling to a match.</p>
   </div>
   <div class="fixtures__wrap" data-8b-motion="rise" data-8b-enter="92%">
     <table class="fixtures__table m-text">
-      <caption class="visually-hidden">Fixtures for the weekend of [DATE TO BE CONFIRMED]</caption>
-      <thead class="m-text-6"><tr><th scope="col">Team</th><th scope="col">Opponent</th><th scope="col">Kick-off</th><th scope="col">Ground</th></tr></thead>
-      <tbody data-8b-items><tr><td colspan="4">[FIXTURE DETAILS TO BE CONFIRMED]</td></tr></tbody>
+      <caption class="visually-hidden">TOS LENG BALL upcoming fixtures. Match details will be added when confirmed.</caption>
+      <thead class="m-text-6">
+        <tr><th scope="col">Team</th><th scope="col">Opponent</th><th scope="col">Kick-off</th><th scope="col">Ground</th></tr>
+      </thead>
+      <tbody data-8b-items=":scope > tr">
+        <tr class="fixtures__empty">
+          <td colspan="4">
+            <span class="fixtures__empty-title">Fixtures coming soon</span>
+            <span class="fixtures__empty-copy">No confirmed matches are currently published. Please check back for the latest schedule.</span>
+          </td>
+        </tr>
+      </tbody>
     </table>
   </div>
+  <p class="fixtures__note m-text-6">Fixture details may change. Always confirm match arrangements with the club before setting off.</p>
 </section>
 <!-- coaches: four coaches as rows: first name and surname either side of a portrait, role and a quote (animation: scene:coaches) -->
 <section id="coaches" data-8b-section="coaches" aria-labelledby="coaches-title">
