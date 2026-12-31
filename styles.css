@@ -1178,3 +1178,64 @@ html { --ease-power3-out: linear(0, 0.0776 2%, 0.1542 4.1%, 0.2259 6.2%, 0.2929 
   #fixtures .fixtures__table tbody th,
   #fixtures .fixtures__table tbody td { padding-inline: 14px; }
 }
+
+
+/* Four promises: bold football-pitch bands with readable supporting copy. */
+@layer sections {
+  #promises .promises__intro { max-width: 58ch; line-height: 1.7; }
+  #promises .promises__list { list-style: none; }
+  #promises .promises__item { min-width: 0; }
+  #promises .promises__band {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    min-height: clamp(94px, 13vw, 156px);
+    overflow: hidden;
+    padding: clamp(18px, 3vw, 34px);
+    background: #171717;
+  }
+  #promises .promises__field {
+    position: absolute;
+    z-index: -1;
+    inset: 12px;
+    border: 1px solid rgb(255 255 255 / 18%);
+    pointer-events: none;
+  }
+  #promises .promises__field::before,
+  #promises .promises__field::after {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    content: "";
+    border: 1px solid rgb(255 255 255 / 14%);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+  }
+  #promises .promises__field::before { width: 86px; height: 86px; }
+  #promises .promises__field::after { width: 8px; height: 8px; background: rgb(255 255 255 / 18%); }
+  #promises .promises__line {
+    max-width: 100%;
+    margin: 0;
+    color: #fff;
+    font-size: clamp(27px, 4.5vw, 58px);
+    font-weight: 750;
+    letter-spacing: -.055em;
+    line-height: 1.02;
+    overflow-wrap: anywhere;
+  }
+  #promises .promises__text {
+    max-width: 58ch;
+    padding: 16px 2px 26px;
+    line-height: 1.75;
+  }
+}
+@media (max-width: 760px) {
+  #promises .promises__intro { max-width: none; }
+  #promises .promises__band { min-height: 100px; padding: 20px; }
+  #promises .promises__line { font-size: clamp(26px, 8vw, 42px); }
+  #promises .promises__text { padding-bottom: 22px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #promises .promises__item, #promises .promises__band { transition: none !important; }
+}
