@@ -1079,3 +1079,40 @@ html { --ease-power3-out: linear(0, 0.0776 2%, 0.1542 4.1%, 0.2259 6.2%, 0.2929 
   #fees .fees__amount { font-size: clamp(34px, 11vw, 54px); }
   #fees .fees__bursary { align-items: start; }
 }
+
+
+/* Coaches section: editorial roster with honest, accessible portrait placeholders. */
+@layer sections {
+  #coaches .coaches__intro { max-width: 58ch; line-height: 1.7; }
+  #coaches .coaches__list { list-style: none; }
+  #coaches .coaches__row { min-width: 0; }
+  #coaches .coaches__photo--placeholder {
+    display: grid;
+    place-items: center;
+    min-height: 260px;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    background:
+      linear-gradient(145deg, transparent 48%, rgb(255 255 255 / 5%) 49% 51%, transparent 52%),
+      linear-gradient(35deg, transparent 48%, rgb(255 255 255 / 4%) 49% 51%, transparent 52%),
+      #171717;
+    border: 1px solid rgb(255 255 255 / 12%);
+  }
+  #coaches .coaches__photo--placeholder span {
+    color: #f2f2f2;
+    font-size: clamp(54px, 8vw, 104px);
+    font-weight: 700;
+    letter-spacing: -.08em;
+    line-height: 1;
+    opacity: .9;
+  }
+  #coaches .coaches__role { line-height: 1.6; }
+  #coaches .coaches__quote { max-width: 34ch; line-height: 1.7; }
+}
+@media (max-width: 760px) {
+  #coaches .coaches__intro { max-width: none; }
+  #coaches .coaches__photo--placeholder { min-height: 190px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #coaches .coaches__row, #coaches .coaches__photo--placeholder { transition: none !important; }
+}
