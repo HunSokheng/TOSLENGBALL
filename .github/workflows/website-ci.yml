@@ -11,36 +11,48 @@ permissions:
   contents: read
 
 concurrency:
-  group: website-ci-${{ github.ref }}
+  group: website-ci-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
-  build:
-    name: Install and build Angular website
+  build-and-validate:
+    name: Build and validate website and Worker
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
-      - name: Check out repository
+      - name: Checkout repository
         uses: actions/checkout@v4
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 22
+          cache: npm
 
       - name: Install dependencies
         run: npm install --no-audit --no-fund
 
-      - name: Build Angular website
-        run: npm run build
+      - name: Build production website
+        run: npm run build -- --configuration production
 
-      - name: Check Worker syntax
+      - name: Test Cloudflare Worker
+        run: npm run test:worker
+
+      - name: Check Worker JavaScript syntax
         run: node --check worker/src/worker.js
 
-      - name: Upload production build
+      - name: Audit npm dependencies
+        run: npm audit --audit-level=high
+
+      - name: Verify build output
+        run: |
+          test -d dist/tos-leng-ball-website/browser
+          test -s dist/tos-leng-ball-website/browser/index.html
+
+      - name: Upload production build artifact
         uses: actions/upload-artifact@v4
         with:
-          name: tos-leng-ball-angular-dist
-          path: dist/
+          name: tos-leng-ball-production-build
+          path: dist/tos-leng-ball-website/browser/
           if-no-files-found: error
           retention-days: 7
