@@ -396,7 +396,7 @@
     <span class="contact__row contact__row--3" style="--len:16"><span class="contact__text" data-8b-copies="2">Details pending.</span></span>
   </h2>
   <div class="contact__body">
-    <form  class="contact__form" action="#" method="post" (submit)="submitRegistration($event)">
+    <form class="contact__form" aria-describedby="registration-unavailable">
       <h3 class="m-text-3">Register your interest</h3>
       <div class="contact__fields">
         <label class="m-field"><span class="m-field__label">Child’s first name</span><input class="m-field__input" name="child" type="text" autocomplete="off" required></label>
@@ -407,8 +407,11 @@
         <label class="m-field"><span class="m-field__label">Parent’s email</span><input class="m-field__input" name="email" type="email" autocomplete="email" required></label>
         <label class="m-field"><span class="m-field__label">Phone, if you prefer a call</span><input class="m-field__input" name="phone" type="tel" autocomplete="tel"></label>
       </div>
-      <button class="m-btn" type="submit"><span class="m-btn__label">Submit interest</span><span class="m-btn__mark" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></button>
-      <p class="contact__status" role="status" aria-live="polite" [hidden]="registrationState() !== 'success'">Thank you. Your details have not been sent; connect a secure registration service before launch.</p>
+      <fieldset disabled aria-describedby="registration-unavailable">
+        <legend>Registration is temporarily unavailable</legend>
+        <p id="registration-unavailable" class="contact__status" role="status">Online registration is not active yet. Your details cannot currently be submitted or stored.</p>
+        <button class="m-btn" type="button" disabled><span class="m-btn__label">Registration unavailable</span></button>
+      </fieldset>
     </form>
     <div class="contact__info">
       <div>
