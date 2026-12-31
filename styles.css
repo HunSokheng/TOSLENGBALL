@@ -877,3 +877,363 @@ html { --ease-power3-out: linear(0, 0.0776 2%, 0.1542 4.1%, 0.2259 6.2%, 0.2929 
     transition-duration: .01ms !important;
   }
 }
+
+
+/* -------------------------------------------------------------------------
+   Editorial newsroom — accessible, data-driven and responsive.
+   The newsroom remains in a clear empty state until verified stories exist.
+   ------------------------------------------------------------------------- */
+@layer sections {
+  #voices {
+    overflow: hidden;
+    background: var(--surface-muted);
+    color: var(--green-deep);
+  }
+
+  #voices .voices__head {
+    max-width: 1440px;
+    margin-inline: auto;
+    padding-inline: clamp(22px, 5vw, 84px);
+    margin-bottom: clamp(28px, 4vw, 54px);
+  }
+
+  #journal .voices__eyebrow {
+    margin: 0 0 16px;
+    color: var(--green-secondary);
+    letter-spacing: .16em;
+  }
+
+  #journal .voices__heading-row {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 28px;
+  }
+
+  #journal .voices__intro {
+    max-width: 56ch;
+    margin: 18px 0 0;
+    color: var(--text-secondary, #69736c);
+    line-height: 1.7;
+  }
+
+  #journal .news-controls {
+    display: flex;
+    gap: 10px;
+    flex: none;
+    padding-bottom: 4px;
+  }
+
+  #journal .news-control {
+    display: grid;
+    width: 48px;
+    height: 48px;
+    place-items: center;
+    border: 1px solid rgb(11 40 29 / 24%);
+    border-radius: 50%;
+    background: var(--surface-white);
+    color: var(--green-deep);
+    cursor: pointer;
+    transition: background-color .2s ease, color .2s ease, border-color .2s ease;
+  }
+
+  #journal .news-control:hover {
+    border-color: var(--green-deep);
+    background: var(--green-deep);
+    color: var(--surface-white);
+  }
+
+  #journal .news-control svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  #journal .news-track-wrap {
+    padding: 0 clamp(22px, 5vw, 84px);
+  }
+
+  #journal .news-track {
+    display: grid;
+    grid-auto-columns: minmax(280px, 31%);
+    grid-auto-flow: column;
+    gap: 24px;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 2px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--green-secondary) transparent;
+    padding: 2px 2px 20px;
+  }
+
+  #journal .news-track:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 5px;
+  }
+
+  #journal .news-card {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    overflow: hidden;
+    scroll-snap-align: start;
+    border: 1px solid var(--border-subtle);
+    border-radius: 18px;
+    background: var(--surface-white);
+    color: var(--green-deep);
+    box-shadow: 0 12px 36px rgb(11 40 29 / 6%);
+  }
+
+  #journal .news-card--featured {
+    grid-row: span 1;
+  }
+
+  #journal .news-card__image {
+    display: grid;
+    min-height: 190px;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    place-items: center;
+    background: linear-gradient(135deg, var(--green-deep), var(--green-secondary));
+    color: var(--gold-light);
+    text-decoration: none;
+  }
+
+  #journal .news-card__image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .35s ease;
+  }
+
+  #journal .news-card__image:hover img {
+    transform: scale(1.035);
+  }
+
+  #journal .news-card__image--placeholder span {
+    font: 700 clamp(36px, 5vw, 64px) 'Space Grotesk', sans-serif;
+    letter-spacing: -.08em;
+  }
+
+  #journal .news-card__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: clamp(20px, 2.3vw, 30px);
+  }
+
+  #journal .news-card__meta {
+    display: flex;
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 14px;
+    color: var(--green-secondary);
+    font: 700 11px/1.4 'Inter', sans-serif;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+  }
+
+  #journal .news-card h3 {
+    margin: 18px 0 10px;
+    font: 700 clamp(22px, 2.2vw, 30px)/1.12 'Space Grotesk', sans-serif;
+    letter-spacing: -.04em;
+  }
+
+  #journal .news-card h3 a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  #journal .news-card h3 a:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--gold);
+    text-underline-offset: 5px;
+  }
+
+  #journal .news-card__body > p {
+    margin: 0 0 24px;
+    color: var(--text-secondary, #69736c);
+    line-height: 1.65;
+  }
+
+  #journal .news-card__read,
+  #journal .news-empty__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 8px;
+    color: var(--green-deep);
+    font: 700 13px/1.4 'Inter', sans-serif;
+    text-decoration: none;
+  }
+
+  #journal .news-card__read:hover,
+  #journal .news-empty__link:hover {
+    color: #8a641f;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  #journal .news-empty {
+    display: grid;
+    grid-template-columns: minmax(140px, .7fr) minmax(0, 1.4fr) minmax(180px, .7fr);
+    align-items: center;
+    gap: clamp(24px, 5vw, 72px);
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: clamp(28px, 5vw, 72px) clamp(22px, 5vw, 84px);
+    border-top: 1px solid var(--border-subtle);
+    border-bottom: 1px solid var(--border-subtle);
+    background: var(--surface-white);
+  }
+
+  #journal .news-empty__mark {
+    color: var(--green-deep);
+    font: 700 clamp(30px, 4vw, 54px)/.95 'Space Grotesk', sans-serif;
+    letter-spacing: -.09em;
+  }
+
+  #journal .news-empty__mark span {
+    display: block;
+    margin-top: 10px;
+    color: var(--green-secondary);
+    font: 700 10px/1.4 'Inter', sans-serif;
+    letter-spacing: .16em;
+  }
+
+  #journal .news-empty__copy > p:first-child {
+    margin: 0 0 14px;
+    color: var(--green-secondary);
+    font: 700 10px/1.4 'Inter', sans-serif;
+    letter-spacing: .16em;
+  }
+
+  #journal .news-empty__copy h3 {
+    margin: 0 0 16px;
+    font: 700 clamp(30px, 4vw, 52px)/1.02 'Space Grotesk', sans-serif;
+    letter-spacing: -.055em;
+  }
+
+  #journal .news-empty__copy > p:not(:first-child) {
+    max-width: 54ch;
+    margin: 0 0 18px;
+    color: var(--text-secondary, #69736c);
+    line-height: 1.7;
+  }
+
+  #journal .news-empty__link {
+    margin-top: 0;
+  }
+
+  #journal .news-empty__topics {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  #journal .news-empty__topics span {
+    padding: 9px 13px;
+    border: 1px solid var(--border-subtle);
+    border-radius: 999px;
+    color: var(--green-secondary);
+    font: 600 11px/1.2 'Inter', sans-serif;
+  }
+}
+
+@media (min-width: 1100px) {
+  #journal .news-card--featured {
+    grid-column: span 1;
+  }
+}
+
+@media (max-width: 900px) {
+  #journal .news-track {
+    grid-auto-columns: minmax(260px, 46%);
+  }
+
+  #journal .news-empty {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+  }
+
+  #journal .news-empty__topics {
+    grid-column: 2;
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 600px) {
+  #journal .voices__heading-row {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  #journal .news-track {
+    grid-auto-columns: minmax(250px, 86%);
+    gap: 16px;
+  }
+
+  #journal .news-controls {
+    align-self: flex-end;
+  }
+
+  #journal .news-control {
+    width: 42px;
+    height: 42px;
+  }
+
+  #journal .news-empty {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+
+  #journal .news-empty__topics {
+    grid-column: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #journal .news-control,
+  #journal .news-card__image img {
+    transition: none;
+  }
+
+  #journal .news-card__image:hover img {
+    transform: none;
+  }
+}
+
+
+/* TOS LENG BALL — testimonial marquee and retained editorial journal */
+@layer sections {
+  #voices { padding: var(--space-2) 0; background: var(--color-4); color: var(--color-1); overflow: hidden; }
+  #voices .voices__head { max-width: 1440px; margin: 0 auto clamp(34px, 5vw, 68px); padding: 0 var(--space-1); }
+  #voices .voices__eyebrow { margin-bottom: 18px; color: var(--green-secondary); font-weight: 800; letter-spacing: .16em; }
+  #voices .voices__intro { max-width: 52ch; margin-top: 22px; color: var(--color-5); }
+  #voices .voices__row { overflow: hidden; padding: 0; }
+  #voices .voices__track { display: flex; width: max-content; gap: 18px; padding: 0 var(--space-1); animation: voices-marquee 42s linear infinite; }
+  #voices .voices__card { display: flex; flex: 0 0 clamp(280px, 31vw, 410px); flex-direction: column; gap: 18px; min-height: 320px; padding: clamp(24px, 3vw, 36px); border: 1px solid color-mix(in srgb, var(--color-1) 10%, transparent); border-radius: 4px; background: var(--color-1); color: var(--color-3); }
+  #voices .voices__card:nth-child(3n + 2) { background: var(--color-2); color: var(--color-1); }
+  #voices .voices__quote { margin: 0; font-size: clamp(20px, 1.9vw, 26px); line-height: 1.22; }
+  #voices .voices__quote p::before { content: "“"; color: var(--color-2); font-size: 1.45em; line-height: 0; vertical-align: -.18em; }
+  #voices .voices__who { margin-top: auto; font-size: 16px; }
+  #voices .voices__role { color: #b8c5bc; }
+  #voices .voices__card:nth-child(3n + 2) .voices__role { color: #3b3424; }
+  #voices .voices__track:hover { animation-play-state: paused; }
+  #journal { padding: var(--space-2) 0; background: var(--color-4); color: var(--color-1); overflow: clip; }
+  #journal .voices__head { padding: 0 var(--space-1); margin: 0 auto clamp(36px, 5vw, 68px); max-width: 1440px; }
+  #journal .voices__heading-row { display: flex; align-items: end; justify-content: space-between; gap: 28px; }
+  #journal .voices__intro { max-width: 52ch; margin-top: 22px; color: var(--color-5); }
+  @keyframes voices-marquee { to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) { #voices .voices__track { animation: none; width: auto; flex-wrap: wrap; } #voices .voices__card { flex-basis: min(100%, 420px); } }
+  @media (max-width: 640px) { #voices .voices__card { flex-basis: min(82vw, 340px); min-height: 300px; } #journal .voices__heading-row { align-items: start; flex-direction: column; } }
+}
