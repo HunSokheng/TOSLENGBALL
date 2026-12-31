@@ -81,6 +81,6 @@ export class AppComponent implements AfterViewInit {
     const form = event.currentTarget;
     if (!(form instanceof HTMLFormElement) || !form.reportValidity()) return;
     this.registrationState.set('success');
-    form.reset();
+    // No backend is connected yet; retain the user's entries and show the preview-only notice.
   }
 }
