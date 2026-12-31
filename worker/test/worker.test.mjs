@@ -1,0 +1,89 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+
+const source = await readFile(new URL("../src/worker.js", import.meta.url), "utf8");
+const moduleUrl = `data:text/javascript;base64,${Buffer.from(source).toString("base64")}`;
+const { default: worker } = await import(moduleUrl);
+
+const env = { ALLOWED_ORIGIN: "https://toslengball.com", OPENAI_API_KEY: "test-key" };
+const request = (method, body, extraHeaders = {}, origin = env.ALLOWED_ORIGIN) =>
+  new Request("https://worker.example/api/chat", {
+    method,
+    headers: {
+      ...(origin ? { Origin: origin } : {}),
+      ...(body !== undefined ? { "content-type": "application/json" } : {}),
+      ...extraHeaders
+    },
+    body: body === undefined ? undefined : body
+  });
+
+test("rejects requests from origins outside the allow-list", async () => {
+  const response = await worker.fetch(request("POST", JSON.stringify({ messages: [] }), {}, "https://evil.example"), env);
+  assert.equal(response.status, 403);
+  assert.equal(response.headers.get("access-control-allow-origin"), null);
+});
+
+test("allows valid CORS preflight requests", async () => {
+  const response = await worker.fetch(request("OPTIONS", undefined, {
+    "access-control-request-method": "POST",
+    "access-control-request-headers": "content-type"
+  }), env);
+  assert.equal(response.status, 204);
+  assert.equal(response.headers.get("access-control-allow-origin"), env.ALLOWED_ORIGIN);
+  assert.match(response.headers.get("access-control-allow-methods"), /POST/);
+});
+
+test("rejects unsupported preflight headers", async () => {
+  const response = await worker.fetch(request("OPTIONS", undefined, {
+    "access-control-request-method": "POST",
+    "access-control-request-headers": "authorization"
+  }), env);
+  assert.equal(response.status, 403);
+});
+
+test("rejects methods other than POST and OPTIONS", async () => {
+  const response = await worker.fetch(request("GET"), env);
+  assert.equal(response.status, 405);
+  assert.equal(response.headers.get("allow"), "POST, OPTIONS");
+});
+
+test("rejects invalid message payloads before contacting the provider", async () => {
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = () => { throw new Error("provider must not be called"); };
+  try {
+    const response = await worker.fetch(request("POST", JSON.stringify({ messages: [{ role: "system", content: "no" }] })), env);
+    assert.equal(response.status, 400);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
+test("enforces the body limit even without Content-Length", async () => {
+  const large = JSON.stringify({ messages: [{ role: "user", content: "x".repeat(12_100) }] });
+  const response = await worker.fetch(request("POST", large), env);
+  assert.equal(response.status, 413);
+});
+
+test("returns service unavailable when the provider key is missing", async () => {
+  const response = await worker.fetch(
+    request("POST", JSON.stringify({ messages: [{ role: "user", content: "Hello" }] })),
+    { ALLOWED_ORIGIN: env.ALLOWED_ORIGIN }
+  );
+  assert.equal(response.status, 503);
+});
+
+test("returns a sanitized gateway error when the provider fails", async () => {
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = async () => new Response("sensitive upstream detail", { status: 500 });
+  try {
+    const response = await worker.fetch(
+      request("POST", JSON.stringify({ messages: [{ role: "user", content: "Hello" }] })),
+      env
+    );
+    assert.equal(response.status, 502);
+    assert.deepEqual(await response.json(), { error: "AI temporarily unavailable" });
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
