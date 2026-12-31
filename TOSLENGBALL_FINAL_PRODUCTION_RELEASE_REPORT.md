@@ -1,134 +1,183 @@
-# TOS LENG BALL — Production Release Report
+# TOS LENG BALL — Full Project Audit & Production Readiness Report
 
 **Audit date:** 2026-12-31  
 **Repository:** `HunSokheng/TOSLENGBALL`  
-**Working branch:** `feature/tos-leng-ball-brand-ui`  
+**Audited branch:** `feature/tos-leng-ball-brand-ui`  
+**Audited branch commit:** `0722a548d93c27a6b0d3081cd7f22e85d9a2758c`  
 **UI PR:** [#4](https://github.com/HunSokheng/TOSLENGBALL/pull/4)  
-**Release decision:** **BLOCKED — NO-GO**  
+**Security PR:** [#1](https://github.com/HunSokheng/TOSLENGBALL/pull/1)  
+**Release decision:** **NO-GO**  
 **Production deployment:** **NOT DEPLOYED**
 
 ## A. Executive Summary
 
-The intended Cloudflare Pages production project was positively identified as `toslengball`, connected to `HunSokheng/TOSLENGBALL`. The UI PR is open, draft, mergeable, and 10 commits ahead of `main` with no commits behind at the time of review.
+The repository, current UI branch, PR #4, PR #1 and Cloudflare Pages project were rechecked on 2026-12-31. The intended Pages project is `toslengball`, connected to `HunSokheng/TOSLENGBALL`, with production branch `main`.
 
-The GitHub Actions Website CI run associated with PR #4 completed successfully. Its log confirms dependency installation using `npm install --no-audit --no-fund`, Angular production-default build via `npm run build`, Worker JavaScript syntax check, and build artifact upload. This does not substitute for `npm ci`, an npm security audit, automated unit/lint tests, or browser QA.
+The latest UI branch head at audit start was `0722a548d93c27a6b0d3081cd7f22e85d9a2758c`; it was 11 commits ahead and 0 behind `main`. PR #4 is open, draft and mergeable. PR #1 is open and draft; no changes were made to it or its security branch.
 
-Production deployment is intentionally blocked because the exact high-resolution source crest (823 × 877 WebP) was not found in the repository or searched conversation/library files; the current brand asset embeds a 96 × 102 WebP. A package lockfile is absent, dependency auditing has not been run, and browser/accessibility testing has not been completed. The existing PR must remain unmerged and production must remain unchanged.
+GitHub Actions Website CI run #60 completed successfully. Its actual job log confirms Node 22 setup, `npm install --no-audit --no-fund` (331 packages added), `npm run build`, Worker JavaScript syntax validation, and build artifact upload. This is not evidence of `npm ci`, dependency audit, browser tests, unit tests, lint or accessibility validation.
 
-## B. Git Information
+The release remains **NO-GO**. The official high-resolution crest is not available in the repository; the UI branch has no lockfile; content placeholders remain throughout the site; the Worker has material hardening gaps; browser/accessibility checks could not be run; and the UI branch is not included in the Cloudflare Pages preview allow-list.
 
-- Repository: **PASS** — `HunSokheng/TOSLENGBALL`
-- Default branch: **PASS** — `main`
-- UI branch: **PASS** — `feature/tos-leng-ball-brand-ui`
-- PR #4: **PASS** — open, draft, mergeable; base `main`; head `7ee1216c1d768f3f1b8642edcb56e2c08eab1d73` at inspection time.
-- Branch comparison: **PASS** — 10 commits ahead, 0 behind `main`.
-- PR #1 / `security/github-security-audit`: **PASS** — not modified or merged.
-- Working-tree status: **NOT VERIFIED** — a local checkout could not be obtained in this execution environment because outbound DNS/network access to GitHub was unavailable. No local files were edited.
-- Changed files in PR #4: `DESIGN.md`, `assets/tos-leng-ball-crest.svg`, `src/app/app.component.html`, `src/app/app.component.ts`, `src/index.html`, `styles.css`.
+No production deployment, merge, DNS change, Worker deployment, branch reset or force-push was performed.
+
+## B. Repository, Git and Pull Requests
+
+- Repository identity: **PASS** — `HunSokheng/TOSLENGBALL`, repository ID `1517550491`, public, not archived.
+- Default branch: **PASS** — `main`.
+- UI branch: **PASS** — `feature/tos-leng-ball-brand-ui` exists.
+- Audited UI head: **PASS** — `0722a548d93c27a6b0d3081cd7f22e85d9a2758c`.
+- Branch comparison at audit start: **PASS** — 11 commits ahead, 0 behind `main`; merge base `67440160cad1cc68d993c4729e1a14e1d5b6e494`.
+- PR #4: **PASS** — open, draft, mergeable; base `main`; head matches audited UI commit.
+- PR #1: **PASS** — open, draft, not merged; preserved and not modified.
+- Local working-tree status: **NOT VERIFIED** — no repository checkout was available in the execution container. A safe clone attempt failed because DNS resolution for `github.com` was unavailable. No local user files were accessed or changed.
+- PR #4 changed files at audit start: `DESIGN.md`, `TOSLENGBALL_FINAL_PRODUCTION_RELEASE_REPORT.md`, `assets/tos-leng-ball-crest.svg`, `src/app/app.component.html`, `src/app/app.component.ts`, `src/index.html`, `styles.css`.
 
 ## C. Official Logo
 
-- Existing asset path: `assets/tos-leng-ball-crest.svg`.
-- Asset format: SVG wrapper containing an embedded WebP data URI.
-- Embedded WebP dimensions: **96 × 102 pixels** (decoded from its VP8X header).
-- High-resolution source asset: **BLOCKED** — the reported 823 × 877 WebP was not located in the current repository branch or the searched conversation/library files.
-- Desktop navigation: **PARTIALLY FIXED** — existing crest reference retained and intrinsic dimensions added.
-- Footer: **PARTIALLY FIXED** — crest added to footer.
-- Favicon: **PARTIALLY FIXED** — SVG favicon configured.
-- Social preview: **PARTIALLY FIXED** — Open Graph image points to the low-resolution SVG wrapper; a high-resolution social image remains unavailable.
-- Proportion/cropping/transparency at production display sizes: **NOT VERIFIED** — requires the original high-resolution asset and browser review.
+- Current asset: `assets/tos-leng-ball-crest.svg`.
+- Asset structure: SVG wrapper containing an embedded WebP data URI.
+- Embedded image: **96 × 102 px**, too small to be the reported 823 × 877 px original.
+- High-resolution original WebP (823 × 877, transparent): **BLOCKED** — not present in the audited branch; not found in the searched conversation/library files.
+- Navigation reference: **PASS** — uses the existing crest path with explicit dimensions.
+- Footer reference: **PASS** — uses the existing crest path.
+- Favicon reference: **PASS** — configured to use the SVG wrapper.
+- Open Graph image reference: **PASS** — configured to use the SVG wrapper.
+- Correct high-resolution artwork quality at desktop/mobile/social sizes: **NOT VERIFIED** — original source is missing and browser rendering was unavailable.
 
-Do not substitute a recreated or fabricated crest. Supply the original 823 × 877 transparent WebP to complete this section.
+**OFFICIAL_LOGO_ASSET: BLOCKED.** Do not redraw, recreate, upscale or substitute the crest. Obtain the original 823 × 877 transparent WebP from the owner.
 
-## D. UI/UX
+## D. Angular, UI/UX and Content
 
-- Brand palette: **PASS** — PR changes use the supplied navy, gold, cyan and neutral tokens.
-- Typography: **PASS** — Space Grotesk and Inter remain configured.
-- From the Touchline: **PARTIALLY FIXED** — changed from placeholder quote cards to a data-driven testimonial carousel with an honest empty state. Testimonials array is empty pending approved content.
-- Carousel controls, pagination, scroll-snap/touch behavior and reduced-motion logic: **PARTIALLY FIXED** — source implementation reviewed; interactive browser validation remains outstanding.
-- Desktop/tablet/mobile visual review: **NOT VERIFIED**.
-- All other section behavior and content accuracy: **NOT VERIFIED** — no full visual/browser pass performed.
-- Club data integrity: **PASS** — PR documentation and current source avoid inventing club facts; registration remains frontend-only and must not be described as a backend submission.
+### Angular and source configuration
 
-## E. Security
+- Angular standalone application: **PASS** — `AppComponent` is standalone.
+- TypeScript strictness: **PASS** — `strict`, `noImplicitOverride`, `noImplicitReturns`, `strictTemplates`, and strict Angular injection/input checks are enabled.
+- Angular build configuration: **PASS** — production configuration is default; output path is configured under `dist/tos-leng-ball-website`.
+- Angular production build: **PASS** — verified by CI run #60.
+- Independent local TypeScript/build execution: **NOT VERIFIED** — source checkout could not be created in this environment.
 
-### Dependencies and repository
+### UI and content review
 
-- `package-lock.json`: **BLOCKED** — not present on the UI branch (GitHub contents lookup returned 404).
-- `npm ci`: **NOT VERIFIED** — not run; current CI uses `npm install --no-audit --no-fund`.
-- `npm audit`: **NOT VERIFIED** — not run.
-- `npm outdated`: **NOT VERIFIED** — not run.
-- `npm ls`: **NOT VERIFIED** — not run.
-- Secret scan / Gitleaks: **NOT VERIFIED** — no result was established for this UI PR.
-- CodeQL: **NOT VERIFIED** — no result was established for this UI PR.
-- Dependency Review: **NOT VERIFIED** — no result was established for this UI PR.
-- Security PR #1: **PASS** — left untouched.
+The current Angular template has 11 top-level section IDs: `opening`, `squads`, `week`, `promises`, `fixtures`, `coaches`, `join`, `voices`, `fees`, `faq`, and `contact`. Several requested content areas are embedded within those sections rather than separate top-level sections.
 
-### AI Worker source review (not deployed)
+- Navy/gold/cyan token updates: **PASS** — present in global CSS.
+- Space Grotesk and Inter: **PASS** — loaded in document head.
+- Crest references: **PASS** — navigation, footer, favicon and Open Graph metadata reference the existing crest wrapper.
+- From the Touchline: **PARTIALLY FIXED** — testimonial-specific carousel model, controls, scroll-snap, pagination, keyboard-focusable track and reduced-motion handling exist. The data array is empty and the empty state avoids fabricated testimonials. Actual touch, keyboard and screen-reader behavior is **NOT VERIFIED**.
+- Content integrity: **PARTIALLY FIXED** — unknown club facts are represented as placeholders rather than invented facts.
+- Content completion: **BLOCKED** — numerous explicit placeholders remain for club location/history, age groups, training schedules, squads, fixtures/results, coaches, fees, FAQ, registration instructions and contact/social details. These must be replaced with owner-approved information or intentionally removed before public launch.
+- Registration: **PARTIALLY FIXED** — native form validity is checked and a local success state is shown; source confirms this is frontend-only and does not submit/store data on a backend.
+- Photography: **NOT VERIFIED** — 12 of 14 image sources in the template are remote Unsplash URLs. They are illustrative placeholders and have not been checked for live availability, rights/approval or visual consistency.
+- Complete visual review of all requested sections: **NOT VERIFIED** — no actual browser session was available.
+- Navigation links, form interaction, fixture links, card behavior and all responsive breakpoints: **NOT VERIFIED**.
 
-- Server-side API key access via `env.OPENAI_API_KEY`: **PASS** — source uses a Worker environment secret, not a browser literal.
-- Exact Origin allow-list check: **PARTIALLY FIXED** — source fails closed when `ALLOWED_ORIGIN` is missing or does not match.
-- Content-Type, method, message role/count/content validation and generic provider failures: **PASS** — present in source.
-- Content-Length size check: **PARTIALLY FIXED** — header is checked, but it is not sufficient against missing/false lengths.
-- Streamed request-body size enforcement: **FAIL** — request body is parsed with `request.json()`; no bounded streaming read was found.
-- Rate limiting: **BLOCKED** — Worker README explicitly requires Cloudflare rate limiting before public exposure; no implementation/configuration was verified.
-- Request timeout: **FAIL** — no AbortController/timeout was found around the provider request.
-- OPTIONS/preflight handling: **FAIL** — no explicit preflight branch was found.
-- `ALLOWED_ORIGIN` and `OPENAI_API_KEY` production configuration: **NOT VERIFIED** — README says these must be configured separately.
-- Worker deployment: **NOT DEPLOYED** — no Worker deployment was attempted.
+Do not publish placeholder club facts or imply that registration data is transmitted to the club.
 
-The Worker is not part of this Pages website release and must not be deployed as part of this task.
+## E. Dependency and Package Management
 
-## F. Testing
+- Package manager: **PASS** — npm is used by `package.json` and the GitHub workflow.
+- Local runtime versions: **PASS** — Node.js `v22.16.0`; npm `10.9.2` (execution container).
+- `package-lock.json`: **BLOCKED** — not present on the audited UI branch (GitHub contents lookup returned 404).
+- `npm ci`: **BLOCKED** — cannot run correctly without a committed lockfile; no lockfile was fabricated.
+- `npm audit`: **NOT VERIFIED** — not run; the source checkout and dependency installation were unavailable locally.
+- `npm outdated`: **NOT VERIFIED**.
+- `npm ls`: **NOT VERIFIED**.
+- CI dependency installation: **PASS** — CI used `npm install --no-audit --no-fund`, adding 331 packages; this does not replace reproducible lockfile-based installation.
+- Vulnerability inventory and severity assessment: **NOT VERIFIED** — no npm audit report was generated.
+- Test script: **NOT CONFIGURED** — package.json has no test script.
+- Lint script: **NOT CONFIGURED** — package.json has no lint script.
 
-- GitHub Actions Website CI: **PASS** — run #59, run ID `52894873805`, completed successfully for the PR merge ref containing head `7ee1216`.
-- CI dependency install: **PASS** — `npm install --no-audit --no-fund`, 331 packages added.
-- Angular build: **PASS** — `npm run build`; bundle generation completed; output reported under `dist/tos-leng-ball-website`.
-- Worker syntax: **PASS** — `node --check worker/src/worker.js`.
-- Artifact upload: **PASS** — `tos-leng-ball-angular-dist` uploaded by CI.
-- Standalone local `npm ci`: **NOT VERIFIED**.
-- Standalone local production build: **NOT VERIFIED** — the CI build is the evidence recorded above.
-- TypeScript strict-mode configuration: **NOT VERIFIED** — no independent compiler/configuration audit completed.
-- Unit tests: **NOT CONFIGURED** — `package.json` has no test script.
-- Lint: **NOT CONFIGURED** — `package.json` has no lint script.
-- Browser/Playwright tests: **NOT CONFIGURED** — no browser suite was established.
-- Responsive viewports (1920, 1440, 1280, 768, 390, 360 widths): **NOT VERIFIED**.
-- Accessibility automation and manual keyboard/contrast review: **NOT VERIFIED**.
-- Browser console/network and form interaction checks: **NOT VERIFIED**.
+Do not claim the dependency tree is secure until a lockfile is committed and an actual npm audit is reviewed.
 
-The current `package.json` scripts include `start`, `dev`, `build`, `watch`, `preview`, and `dev:worker`; no test or lint script is present.
+## F. Security Review
 
-## G. Cloudflare Production Deployment
+### Angular / website / CI
 
-- Cloudflare identity: **PASS** — authenticated account belongs to the connected user.
-- Cloudflare account: **PASS** — the account containing the verified Pages project was identified.
-- Pages project: **PASS** — `toslengball`, project ID `836fd0f7-91bb-4330-a040-efff10aeef97`.
-- GitHub connection: **PASS** — `HunSokheng/TOSLENGBALL`, repository ID `1517550491`.
+- TypeScript strict mode: **PASS**.
+- API key handling in browser bundle: **NOT VERIFIED** — no full bundle scan was run.
+- XSS/unsafe HTML audit: **NOT VERIFIED** — no complete static analysis or runtime test was run.
+- CSP and security headers: **NOT VERIFIED** — no deployed response-header check could be completed.
+- Workflow inventory: **PASS** — the audited UI branch contains one workflow under `.github/workflows/`: `website-ci.yml`.
+- Gitleaks workflow on UI branch: **NOT CONFIGURED** — no such workflow file exists in the branch workflow directory.
+- CodeQL workflow on UI branch: **NOT CONFIGURED** — no such workflow file exists in the branch workflow directory.
+- Dependency Review workflow on UI branch: **NOT CONFIGURED** — no such workflow file exists in the branch workflow directory.
+- Website CI workflow: **PASS** — actual run #60 completed successfully, but only performs dependency installation, Angular build, Worker syntax check and artifact upload.
+- Third-party GitHub Action pinning: **PARTIALLY FIXED** — workflow references version tags (`@v4`) rather than immutable commit SHAs in source; CI logs show the resolved action commits.
+
+### AI Worker source (review only; not deployed)
+
+- API key stored in Worker environment binding (`env.OPENAI_API_KEY`): **PASS** — no literal key in reviewed Worker source.
+- Method validation: **PASS** — non-POST requests are rejected.
+- Exact Origin allow-list: **PASS** — requests fail closed unless Origin exactly matches configured `ALLOWED_ORIGIN`.
+- JSON Content-Type: **PARTIALLY FIXED** — prefix check accepts strings beginning with `application/json`; exact media-type parsing is preferable.
+- Message role/count/content validation: **PASS** — basic role, count and length checks exist.
+- Content-Length check: **PARTIALLY FIXED** — checks a declared length only.
+- Bounded streaming request body: **FAIL** — source calls `request.json()`; a missing or false Content-Length can bypass the intended 12,000-byte limit.
+- OPTIONS/preflight handling: **FAIL** — no explicit OPTIONS handling or CORS preflight response exists.
+- Rate limiting: **BLOCKED** — Worker README requires Cloudflare rate limiting before public exposure; active configuration was not verified.
+- Provider request timeout: **FAIL** — no AbortController timeout is present.
+- Generic provider error response: **PASS** — provider response details are not returned to clients.
+- Worker secret/origin production configuration: **NOT VERIFIED**.
+- Worker deployment: **NOT DEPLOYED** — intentionally left untouched.
+
+Worker remediation belongs in the separate security workstream. PR #1 was not changed as part of this UI audit.
+
+## G. Testing and Accessibility
+
+- GitHub Actions Website CI run #60: **PASS** — [run #60](https://github.com/HunSokheng/TOSLENGBALL/actions/runs/52899130080).
+- Node setup in CI: **PASS** — workflow config uses Node 22.
+- `npm install --no-audit --no-fund`: **PASS** — actual log: 331 packages added.
+- `npm run build`: **PASS** — actual log: Angular application bundle generation complete; output under `dist/tos-leng-ball-website`.
+- `node --check worker/src/worker.js`: **PASS** — step completed.
+- Build artifact upload: **PASS** — `dist/` uploaded successfully.
+- `npm ci`: **BLOCKED** — lockfile absent.
+- `npm audit`, `npm outdated`, `npm ls`: **NOT VERIFIED**.
+- Unit tests: **NOT CONFIGURED**.
+- Lint: **NOT CONFIGURED**.
+- Playwright/browser automation: **NOT CONFIGURED**.
+- Desktop 1920 × 1080 and 1440 × 900: **NOT VERIFIED**.
+- Laptop 1280 × 800: **NOT VERIFIED**.
+- Tablet 768 × 1024: **NOT VERIFIED**.
+- Mobile 390 × 844 and 360 × 800: **NOT VERIFIED**.
+- Horizontal overflow, network image loading, browser console and form interactions: **NOT VERIFIED**.
+- Automated WCAG 2.2 AA audit: **NOT CONFIGURED**.
+- Manual keyboard, focus, contrast and screen-reader review: **NOT VERIFIED**.
+
+No browser testing result is inferred from source inspection or CI build output.
+
+## H. Cloudflare Pages
+
+- Cloudflare account/project identity: **PASS** — Pages project ID `836fd0f7-91bb-4330-a040-efff10aeef97`, name `toslengball`.
+- GitHub source: **PASS** — `HunSokheng/TOSLENGBALL`, repository ID `1517550491`.
 - Production branch: **PASS** — `main`.
+- Production domain: **PASS** — `https://toslengball.pages.dev`.
 - Build command: **PASS** — `npm run build -- --configuration production`.
-- Output directory: **PASS** — `dist/tos-leng-ball-website/browser`.
-- Pages environment variables: **PASS** — no Pages environment variables are configured/required in the inspected project settings.
-- Custom domain: **PASS** — `toslengball.pages.dev` is the project domain.
-- Preview branch configuration: **BLOCKED** — current preview include list contains `security/github-security-audit` and `ui/premium-football-design`, not `feature/tos-leng-ball-brand-ui`.
-- Current canonical production deployment: **PASS** — deployment `b49cf826-d815-486d-a6b6-2e5d88c05864`, URL `https://b49cf826.toslengball.pages.dev`, branch `main`, commit `67440160cad1cc68d993c4729e1a14e1d5b6e494`, deployment stage successful on 2026-12-30.
-- Production deployment of UI PR: **NOT DEPLOYED** — no production mutation was made.
-- Live HTTPS/content/security-header/browser verification: **NOT VERIFIED**.
+- Build output directory: **PASS** — `dist/tos-leng-ball-website/browser`.
+- Pages environment variables: **PASS** — none configured in inspected project settings.
+- Preview branch allow-list: **BLOCKED** — currently includes `security/github-security-audit` and `ui/premium-football-design`; excludes `feature/tos-leng-ball-brand-ui`.
+- Current canonical production deployment: **PASS** — deployment ID `b49cf826-d815-486d-a6b6-2e5d88c05864`, URL `https://b49cf826.toslengball.pages.dev`, production branch `main`, commit `67440160cad1cc68d993c4729e1a14e1d5b6e494`, deployment stage success.
+- Latest overall Pages deployment: **PASS** — preview deployment `1fb67524-6685-40be-9419-df43d20e9330` from `feature/touchline-editorial-cards`, not the audited UI branch.
+- Live HTTPS, browser content and response security headers: **NOT VERIFIED** — direct live URL check was inaccessible in the available browser tool; no alternative authenticated browser session was available.
+- Production deployment of UI branch: **NOT DEPLOYED**.
 
-The production target is identified, but release gates are not satisfied. Do not deploy this branch to production yet.
+No Cloudflare setting, DNS record or production deployment was changed.
 
-## H. Remaining Issues and Release Gate
+## I. Remaining Blockers and Release Recommendation
 
-1. **BLOCKED — High-resolution official crest missing.** Provide the exact transparent 823 × 877 WebP; do not recreate it.
-2. **BLOCKED — Missing package lockfile.** Generate and commit a compatible `package-lock.json`, then verify `npm ci`.
-3. **NOT VERIFIED — Dependency security audit.** Run `npm audit`, `npm outdated`, and `npm ls`; assess and fix vulnerabilities without force upgrades.
-4. **NOT CONFIGURED — Automated tests and lint.** No scripts exist in the current `package.json`; add suitable checks only after source checkout and validation.
-5. **NOT VERIFIED — Browser/responsive/accessibility QA.** Test the required viewport sizes, interactions, image rendering, console/network, keyboard operation and accessibility.
-6. **BLOCKED — Preview deployment route.** The current Pages preview allow-list excludes the UI branch; enable a preview for this branch only after confirming the desired preview workflow.
-7. **FAIL — AI Worker abuse controls incomplete.** If the Worker is to be exposed in a separate future release, implement bounded streaming body reads, rate limiting, timeout, and explicit OPTIONS/CORS behavior; configure secrets and exact allowed origin securely.
-8. **NOT VERIFIED — Production live checks and security headers.** Complete after a verified release candidate is available.
+1. **BLOCKED — Official logo source.** Owner must supply the exact 823 × 877 transparent WebP.
+2. **BLOCKED — Reproducible dependencies.** Create and commit a legitimate npm lockfile, then run `npm ci`, `npm audit`, `npm outdated`, and `npm ls` in a network-enabled checkout.
+3. **BLOCKED — Incomplete club content.** Replace or remove placeholders only with approved club details and approved photography.
+4. **FAIL — Worker hardening incomplete.** Bounded streaming body reads, explicit preflight, rate limiting and provider timeout are needed before any Worker public launch. Keep this separate from UI PR #4.
+5. **NOT CONFIGURED — Automated tests and lint.** Add validated project-appropriate test/lint checks.
+6. **NOT VERIFIED — Browser, responsive and accessibility QA.** Complete all six requested viewport sizes, interactions, image/network checks and WCAG review.
+7. **BLOCKED — Preview workflow.** The UI branch is excluded from Pages preview branch filters; a preview deployment has not been verified.
+8. **NOT VERIFIED — Production response headers and live browser verification.** Validate after a release candidate is complete.
 
 ### Final Release Decision
 
-**BLOCKED — NO-GO.** Production deployment was not performed. The correct Pages project was verified, but missing high-resolution brand source, absent lockfile/security audit, and incomplete browser/accessibility validation prevent a responsible production release.
+**NO-GO — critical release gates remain incomplete.**
 
-No branch reset, force-push, PR merge, DNS change, production deployment, or Worker deployment was performed during this review.
+Do not merge PR #4 or deploy to production. Do not deploy the Worker. Keep PR #1 and its security branch separate.
+
+No production changes, DNS changes, PR merges, branch resets or force-pushes were made during this audit.
