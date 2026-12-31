@@ -391,38 +391,70 @@
 <!-- contact: three huge drifting rows of text, a free-session form and the ground, phone, email and hours (animation: scene:contact) -->
 <section id="contact" data-8b-section="contact" aria-labelledby="contact-title">
   <h2 class="contact__rows" id="contact-title">
-    <span class="contact__row contact__row--1" style="--len:14"><span class="contact__text" data-8b-copies="2">TOS LENG BALL.</span></span>
-    <span class="contact__row contact__row--2" style="--len:14"><span class="contact__text" data-8b-copies="2">Join the club.</span></span>
-    <span class="contact__row contact__row--3" style="--len:16"><span class="contact__text" data-8b-copies="2">Details pending.</span></span>
+    <span class="contact__row contact__row--1" style="--len: 14;">
+      <span class="contact__text" aria-hidden="true">Come and play.</span>
+      <span class="contact__text">Come and play.</span>
+      <span class="contact__text" aria-hidden="true">Come and play.</span>
+    </span>
+    <span class="contact__row contact__row--2" style="--len: 20;">
+      <span class="contact__text" aria-hidden="true">Ask about a first session.</span>
+      <span class="contact__text">Ask about a first session.</span>
+      <span class="contact__text" aria-hidden="true">Ask about a first session.</span>
+    </span>
+    <span class="contact__row contact__row--3" style="--len: 18;">
+      <span class="contact__text" aria-hidden="true">See you on the pitch.</span>
+      <span class="contact__text">See you on the pitch.</span>
+      <span class="contact__text" aria-hidden="true">See you on the pitch.</span>
+    </span>
   </h2>
   <div class="contact__body">
-    <form  class="contact__form" action="#" method="post" (submit)="submitRegistration($event)">
-      <h3 class="m-text-3">Register your interest</h3>
+    <form class="contact__form" action="#" method="post" (submit)="submitRegistration($event)">
+      <h3 class="m-text-3">Ask about a first session</h3>
+      <p class="contact__form-intro">Tell us a little about the player and the club can confirm the right squad and session details.</p>
       <div class="contact__fields">
-        <label class="m-field"><span class="m-field__label">Child’s first name</span><input class="m-field__input" name="child" type="text" autocomplete="off" required></label>
-        <label class="m-field"><span class="m-field__label">Squad</span><select class="m-field__input" name="squad" required>
-          <option value="">Choose a squad</option>
-          <option value="pending">[SQUAD OPTIONS TO BE CONFIRMED]</option>
-        </select></label>
-        <label class="m-field"><span class="m-field__label">Parent’s email</span><input class="m-field__input" name="email" type="email" autocomplete="email" required></label>
-        <label class="m-field"><span class="m-field__label">Phone, if you prefer a call</span><input class="m-field__input" name="phone" type="tel" autocomplete="tel"></label>
+        <label class="m-field">
+          <span class="m-field__label">Child’s first name</span>
+          <input class="m-field__input" name="child" type="text" autocomplete="given-name" required>
+        </label>
+        <label class="m-field">
+          <span class="m-field__label">Squad preference</span>
+          <select class="m-field__input" name="squad" required>
+            <option value="">Choose a preference</option>
+            <option value="discuss-with-club">To be discussed with the club</option>
+          </select>
+        </label>
+        <label class="m-field">
+          <span class="m-field__label">Parent’s email</span>
+          <input class="m-field__input" name="email" type="email" autocomplete="email" required>
+        </label>
+        <label class="m-field">
+          <span class="m-field__label">Phone, if you prefer a call</span>
+          <input class="m-field__input" name="phone" type="tel" autocomplete="tel">
+        </label>
       </div>
-      <button class="m-btn" type="submit"><span class="m-btn__label">Submit interest</span><span class="m-btn__mark" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span></button>
-      <p class="contact__status" role="status" aria-live="polite" [hidden]="registrationState() !== 'success'">Thank you. Your details have not been sent; connect a secure registration service before launch.</p>
+      <button class="m-btn" type="submit">
+        <span class="m-btn__label">Check enquiry details</span>
+        <span class="m-btn__mark" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span>
+      </button>
+      <p class="contact__status" role="status" aria-live="polite" [hidden]="registrationState() !== 'success'">Preview only: your details have not been sent or stored. A secure club contact service must be connected before this form can accept bookings.</p>
     </form>
     <div class="contact__info">
       <div>
         <p class="m-text-4 contact__label">The ground</p>
-        <address class="m-text">[CLUB GROUND TO BE CONFIRMED]<br>[STREET AND CITY TO BE CONFIRMED]<br>[POSTCODE TO BE CONFIRMED]</address>
+        <address class="m-text">Club ground to be confirmed<br>Location and address to be confirmed</address>
       </div>
       <div>
         <p class="m-text-4 contact__label">Talk to us</p>
-        <p class="m-text"><a  class="m-link" href="#contact">[CLUB PHONE TO BE CONFIRMED]</a></p>
-        <p class="m-text"><a  class="m-link" href="#contact">[CLUB EMAIL TO BE CONFIRMED]</a></p>
+        <p class="m-text contact__detail">Club phone number to be confirmed</p>
+        <p class="m-text contact__detail">Club email address to be confirmed</p>
       </div>
       <div>
         <p class="m-text-4 contact__label">Clubhouse hours</p>
-        <ul class="m-text contact__times"><li>[WEEKDAY HOURS TO BE CONFIRMED]</li><li>[SATURDAY HOURS TO BE CONFIRMED]</li><li>[SUNDAY HOURS TO BE CONFIRMED]</li></ul>
+        <ul class="m-text contact__times">
+          <li>Weekday hours to be confirmed</li>
+          <li>Saturday hours to be confirmed</li>
+          <li>Sunday hours to be confirmed</li>
+        </ul>
       </div>
     </div>
   </div>
