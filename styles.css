@@ -958,3 +958,55 @@ html { --ease-power3-out: linear(0, 0.0776 2%, 0.1542 4.1%, 0.2259 6.2%, 0.2929 
 @media (prefers-reduced-motion: reduce) {
   #voices .testimonial-track { scroll-behavior: auto; }
 }
+
+
+/* Contact section refinement: accessible three-copy marquee and responsive enquiry layout. */
+@layer sections {
+  #contact .contact__rows { overflow: hidden; }
+  #contact .contact__row {
+    display: flex;
+    width: max-content;
+    max-width: none;
+    gap: .35em;
+    margin-left: var(--space-1);
+    will-change: transform;
+    animation: tlb-contact-marquee 30s linear infinite;
+  }
+  #contact .contact__row--2 { animation-name: tlb-contact-marquee-reverse; animation-duration: 34s; }
+  #contact .contact__row--3 { animation-duration: 38s; }
+  #contact .contact__text { display: block; flex: none; }
+  #contact .contact__row:hover { animation-play-state: paused; }
+  #contact .contact__form-intro {
+    max-width: 54ch;
+    margin: -12px 0 0;
+    color: var(--color-6);
+    line-height: 1.65;
+  }
+  #contact .contact__detail { overflow-wrap: anywhere; }
+  #contact .contact__info address { font-style: normal; line-height: 1.75; }
+  #contact .contact__status {
+    max-width: 58ch;
+    padding: 14px 16px;
+    border-left: 3px solid var(--gold);
+    background: rgb(255 255 255 / 7%);
+    line-height: 1.6;
+  }
+}
+@keyframes tlb-contact-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(calc(-33.3333% - .11667em)); }
+}
+@keyframes tlb-contact-marquee-reverse {
+  from { transform: translateX(calc(-33.3333% - .11667em)); }
+  to { transform: translateX(0); }
+}
+@media (max-width: 760px) {
+  #contact .contact__row { gap: .25em; }
+  #contact .contact__row--2 { font-size: min(9vw, calc((100vw - 2 * var(--space-1)) / (var(--len) * .74))); }
+  #contact .contact__body { grid-template-columns: minmax(0, 1fr); gap: 44px; }
+  #contact .contact__fields { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  #contact .contact__info { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #contact .contact__row { animation: none; transform: none; }
+}
