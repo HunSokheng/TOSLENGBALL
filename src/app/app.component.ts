@@ -68,19 +68,9 @@ export class AppComponent implements AfterViewInit {
     });
     this.activeTestimonialIndex.set(closest);
   }
-  readonly registrationState = signal<'idle' | 'success'>('idle');
-
   ngAfterViewInit(): void {
     // Initialize the upstream template's isolated scroll-motion runtime only
     // after Angular has rendered the DOM it measures.
     window.init8bTemplateMotion?.();
-  }
-
-  submitRegistration(event: Event): void {
-    event.preventDefault();
-    const form = event.currentTarget;
-    if (!(form instanceof HTMLFormElement) || !form.reportValidity()) return;
-    this.registrationState.set('success');
-    // No backend is connected yet; retain the user's entries and show the preview-only notice.
   }
 }
